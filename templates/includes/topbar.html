@@ -1,0 +1,40 @@
+<div class="container-fluid bg-light pt-2 pt-lg-3 top-bar">
+    <div class="container">
+        <div class="row">
+            <div class="col-12 col-lg-6 text-center text-lg-left mb-2 mb-lg-0">
+                <div class="d-inline-flex align-items-center flex-wrap justify-content-center justify-content-lg-start">
+                    <p class="mb-2 mb-lg-0"><i class="fa fa-envelope mr-2"></i>cliver20oliver23@gmail.com</p>
+                    <p class="text-body px-3 d-none d-lg-block">|</p>
+                    <p class="mb-0"><i class="fa fa-phone-alt mr-2"></i>+51 963 366 849</p>
+                </div>
+            </div>
+            <div class="col-12 col-lg-6 text-center text-lg-right">
+                <div class="d-inline-flex align-items-center">
+                    <a class="text-primary px-2 px-lg-3" href="">
+                        <i class="fab fa-facebook-f"></i>
+                    </a>
+                    <a class="text-primary px-2 px-lg-3" href="">
+                        <i class="fab fa-instagram"></i>
+                    </a>
+                    <a class="text-primary px-2 px-lg-3" href="">
+                        <i class="fab fa-whatsapp"></i>
+                    </a>
+                    <a class="text-primary px-2 px-lg-3" href="">
+                        <i class="fab fa-youtube"></i>
+                    </a>
+
+                    <!-- Selector de Idioma con Banderas -->
+                    {% load i18n %}
+                    <div class="px-2 px-lg-3">
+                        <form action="{% url 'set_language' %}" method="post" style="display: inline-flex; gap: 5px; margin: 0;">
+                            {% csrf_token %}
+                            <input name="next" type="hidden" value="{{ request.path }}">
+                            <button type="submit" name="language" value="es" style="background: none; border: none; cursor: pointer; font-size: 1.5rem; padding: 0;" title="Español">🇪🇸</button>
+                            <button type="submit" name="language" value="en" style="background: none; border: none; cursor: pointer; font-size: 1.5rem; padding: 0;" title="English">🇺🇸</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

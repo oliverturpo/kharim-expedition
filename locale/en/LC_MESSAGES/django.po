@@ -1,0 +1,432 @@
+# KHARIM EXPEDITION - English translations
+msgid ""
+msgstr ""
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: en\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+# Navbar
+msgid "Inicio"
+msgstr "Home"
+
+msgid "Nosotros"
+msgstr "About Us"
+
+msgid "Salidas Diarias"
+msgstr "Daily Departures"
+
+msgid "Paquetes Turisticos"
+msgstr "Tour Packages"
+
+msgid "Destinos"
+msgstr "Destinations"
+
+msgid "Lago Titicaca"
+msgstr "Lake Titicaca"
+
+msgid "Islas Flotantes"
+msgstr "Floating Islands"
+
+msgid "Isla Taquile"
+msgstr "Taquile Island"
+
+msgid "Sillustani"
+msgstr "Sillustani"
+
+msgid "Testimonios"
+msgstr "Testimonials"
+
+msgid "Contacto"
+msgstr "Contact"
+
+# Index - Titulo
+msgid "Agencia de Turismo en Puno - Peru"
+msgstr "Travel Agency in Puno - Peru"
+
+# Index - Carousel Slide 1
+msgid "Descubre el Encanto de los Uros"
+msgstr "Discover the Charm of the Uros"
+
+msgid "Islas Flotantes del Lago Titicaca"
+msgstr "Floating Islands of Lake Titicaca"
+
+msgid "Explora las fascinantes islas artificiales construidas con totora y conoce la cultura milenaria del pueblo Uro."
+msgstr "Explore the fascinating artificial islands built with totora reeds and learn about the ancient culture of the Uro people."
+
+# Index - Carousel Slide 2
+msgid "Vive la Tradicion Andina"
+msgstr "Live the Andean Tradition"
+
+msgid "Sumergete en la autenticidad de la cultura quechua y admira sus impresionantes textiles declarados Patrimonio Cultural Inmaterial de la Humanidad."
+msgstr "Immerse yourself in the authenticity of Quechua culture and admire its impressive textiles declared Intangible Cultural Heritage of Humanity."
+
+# Index - Carousel Slide 3
+msgid "Historia y Misticismo"
+msgstr "History and Mysticism"
+
+msgid "Chullpas de Sillustani"
+msgstr "Sillustani Chullpas"
+
+msgid "Descubre las imponentes torres funerarias preincaicas ubicadas a orillas de la laguna Umayo, con vistas panoramicas espectaculares."
+msgstr "Discover the imposing pre-Inca funerary towers located on the shores of Lake Umayo, with spectacular panoramic views."
+
+# Index - Controles Carousel
+msgid "Anterior"
+msgstr "Previous"
+
+msgid "Siguiente"
+msgstr "Next"
+
+# Index - Salidas Diarias
+msgid "Tours Diarios"
+msgstr "Daily Tours"
+
+msgid "Salidas Todos Los Dias"
+msgstr "Departures Every Day"
+
+msgid "Tours garantizados con salida diaria desde Puno"
+msgstr "Guaranteed tours with daily departures from Puno"
+
+# Index - Tours Cards
+msgid "Islas Flotantes de los Uros"
+msgstr "Floating Islands of the Uros"
+
+msgid "Salidas"
+msgstr "Departures"
+
+msgid "Visita las famosas islas artificiales de totora. Tour con salidas multiples durante el dia."
+msgstr "Visit the famous artificial islands made of totora reeds. Tour with multiple departures during the day."
+
+msgid "Reservar Ahora"
+msgstr "Book Now"
+
+msgid "Islas Uros"
+msgstr "Uros Islands"
+
+msgid "Uros + Taquile Full Day"
+msgstr "Uros + Taquile Full Day"
+
+msgid "Salida"
+msgstr "Departure"
+
+msgid "Retorno"
+msgstr "Return"
+
+msgid "Tour completo con lancha veloz. Incluye almuerzo tipico en Taquile."
+msgstr "Complete tour with speed boat. Includes typical lunch in Taquile."
+
+msgid "Uros + Taquile"
+msgstr "Uros + Taquile"
+
+msgid "Uros+Taquile+Amantani 2D/1N"
+msgstr "Uros+Taquile+Amantani 2D/1N"
+
+msgid "Duracion"
+msgstr "Duration"
+
+msgid "2 dias / 1 noche"
+msgstr "2 days / 1 night"
+
+msgid "Turismo vivencial con hospedaje familiar. Todas las comidas incluidas."
+msgstr "Experiential tourism with family homestay. All meals included."
+
+msgid "Amantani 2D/1N"
+msgstr "Amantani 2D/1N"
+
+# Package.html
+msgid "Tours al Lago Titicaca"
+msgstr "Tours to Lake Titicaca"
+
+msgid "Seleccionar Destino"
+msgstr "Select Destination"
+
+msgid "1 Dia"
+msgstr "1 Day"
+
+msgid "2 Dias"
+msgstr "2 Days"
+
+msgid "3 Dias"
+msgstr "3 Days"
+
+msgid "4+ Dias"
+msgstr "4+ Days"
+
+msgid "Presupuesto"
+msgstr "Budget"
+
+msgid "Economico"
+msgstr "Budget"
+
+msgid "Estandar"
+msgstr "Standard"
+
+msgid "Lujo"
+msgstr "Luxury"
+
+msgid "Cantidad de personas"
+msgstr "Number of people"
+
+msgid "Limpiar"
+msgstr "Clear"
+
+msgid "No se encontraron paquetes con los filtros seleccionados"
+msgstr "No packages found with the selected filters"
+
+msgid "Intenta cambiar los criterios de busqueda"
+msgstr "Try changing the search criteria"
+
+msgid "Nuestros Paquetes"
+msgstr "Our Packages"
+
+msgid "Paquetes Turisticos Especiales"
+msgstr "Special Tour Packages"
+
+msgid "Descubre nuestras opciones de viajes al Lago Titicaca con todas las comodidades"
+msgstr "Discover our travel options to Lake Titicaca with all the comforts"
+
+msgid "Ventajas"
+msgstr "Advantages"
+
+msgid "Por que elegir nuestros paquetes"
+msgstr "Why choose our packages"
+
+msgid "Seguridad Garantizada"
+msgstr "Guaranteed Safety"
+
+msgid "Todos nuestros guias estan certificados y nuestras lanchas cumplen con los mas altos estandares de seguridad."
+msgstr "All our guides are certified and our boats meet the highest safety standards."
+
+msgid "Mejores Precios"
+msgstr "Best Prices"
+
+msgid "Ofrecemos los precios mas competitivos del mercado sin compromiso en la calidad del servicio."
+msgstr "We offer the most competitive prices in the market without compromising service quality."
+
+msgid "Soporte 24/7"
+msgstr "24/7 Support"
+
+msgid "Estamos disponibles las 24 horas para resolver cualquier duda o cambio en tu reserva."
+msgstr "We are available 24 hours a day to resolve any questions or changes to your reservation."
+
+# Contact.html
+msgid "Agencia de Viajes en Puno"
+msgstr "Travel Agency in Puno"
+
+msgid "Contactanos para cualquier consulta"
+msgstr "Contact us for any inquiry"
+
+msgid "Tu Nombre"
+msgstr "Your Name"
+
+msgid "Por favor ingresa tu nombre"
+msgstr "Please enter your name"
+
+msgid "Tu Email"
+msgstr "Your Email"
+
+msgid "Por favor ingresa tu email"
+msgstr "Please enter your email"
+
+msgid "Asunto"
+msgstr "Subject"
+
+msgid "Por favor ingresa un asunto"
+msgstr "Please enter a subject"
+
+msgid "Mensaje"
+msgstr "Message"
+
+msgid "Por favor ingresa tu mensaje"
+msgstr "Please enter your message"
+
+msgid "Enviar Mensaje"
+msgstr "Send Message"
+
+# Index - Servicios
+msgid "Servicios"
+msgstr "Services"
+
+msgid "Servicios Integrales de Turismo"
+msgstr "Comprehensive Tourism Services"
+
+msgid "Tours Personalizados"
+msgstr "Personalized Tours"
+
+msgid "Diseñamos itinerarios a medida segun tus intereses, tiempo y presupuesto."
+msgstr "We design custom itineraries according to your interests, time and budget."
+
+msgid "Reserva de Entradas"
+msgstr "Ticket Reservations"
+
+msgid "Gestionamos tus entradas a museos, sitios arqueologicos y atracciones locales."
+msgstr "We manage your tickets to museums, archaeological sites and local attractions."
+
+msgid "Reserva de Hospedaje"
+msgstr "Accommodation Reservations"
+
+msgid "Te ayudamos a encontrar el alojamiento perfecto segun tus necesidades en Puno."
+msgstr "We help you find the perfect accommodation according to your needs in Puno."
+
+msgid "Experiencias Gastronomicas"
+msgstr "Gastronomic Experiences"
+
+msgid "Tours culinarios para degustar la autentica comida altiplanica y del Lago Titicaca."
+msgstr "Culinary tours to taste the authentic altiplano cuisine and Lake Titicaca."
+
+msgid "Tours Fotograficos"
+msgstr "Photography Tours"
+
+msgid "Itinerarios disenados para capturar los mejores paisajes y momentos culturales."
+msgstr "Itineraries designed to capture the best landscapes and cultural moments."
+
+msgid "Asistencia 24/7"
+msgstr "24/7 Assistance"
+
+msgid "Soporte continuo durante tu estadia para cualquier consulta o emergencia."
+msgstr "Continuous support during your stay for any inquiry or emergency."
+
+# Index - Features
+msgid "Precios Competitivos"
+msgstr "Competitive Prices"
+
+msgid "Ofrecemos las mejores tarifas en tours al Lago Titicaca, Islas Uros, Taquile y Sillustani sin comprometer la calidad del servicio."
+msgstr "We offer the best rates on tours to Lake Titicaca, Uros Islands, Taquile and Sillustani without compromising service quality."
+
+msgid "Guias Especializados"
+msgstr "Specialized Guides"
+
+msgid "Nuestros guias locales certificados conocen profundamente la cultura, historia y tradiciones del altiplano puneno."
+msgstr "Our certified local guides deeply know the culture, history and traditions of the Puno highlands."
+
+msgid "Priorizamos tu seguridad con transporte certificado, equipos de emergencia y protocolos establecidos para altitud."
+msgstr "We prioritize your safety with certified transportation, emergency equipment and established protocols for altitude."
+
+# Index - Packages
+msgid "Paquetes"
+msgstr "Packages"
+
+msgid "Nuestros Tours Mas Populares"
+msgstr "Our Most Popular Tours"
+
+msgid "1/2 dia"
+msgstr "1/2 day"
+
+msgid "1 dia"
+msgstr "1 day"
+
+msgid "Grupo"
+msgstr "Group"
+
+msgid "Ver Detalles"
+msgstr "View Details"
+
+msgid "Tour Completo Uros + Taquile"
+msgstr "Complete Uros + Taquile Tour"
+
+msgid "Laguna Umayo"
+msgstr "Umayo Lagoon"
+
+msgid "Tour Chullpas de Sillustani"
+msgstr "Sillustani Chullpas Tour"
+
+# Salidas Diarias - Modal
+msgid "Tipo de Servicio"
+msgstr "Service Type"
+
+msgid "Servicio Compartido"
+msgstr "Shared Service"
+
+msgid "Descripcion"
+msgstr "Description"
+
+msgid "Itinerario"
+msgstr "Itinerary"
+
+msgid "Incluye"
+msgstr "Includes"
+
+msgid "Fotos"
+msgstr "Photos"
+
+msgid "Ubicacion"
+msgstr "Location"
+
+msgid "Precio por persona"
+msgstr "Price per person"
+
+msgid "Medio Dia"
+msgstr "Half Day"
+
+msgid "Dia Completo"
+msgstr "Full Day"
+
+# WhatsApp Messages
+msgid "Hola, necesito informacion sobre los tours"
+msgstr "Hello, I need information about the tours"
+
+msgid "Hola, estoy interesado en el tour"
+msgstr "Hello, I am interested in the tour"
+
+msgid "Puno - Titicaca"
+msgstr "Puno - Titicaca"
+
+msgid "Cotizar"
+msgstr "Get a Quote"
+
+# Formulario de Cotización
+msgid "Solicita tu cotizacion:"
+msgstr "Request your quote:"
+
+msgid "Completa el formulario y te enviaremos una cotizacion personalizada por WhatsApp o email."
+msgstr "Fill out the form and we will send you a personalized quote via WhatsApp or email."
+
+msgid "Nombre Completo"
+msgstr "Full Name"
+
+msgid "Ingresa tu nombre"
+msgstr "Enter your name"
+
+msgid "ejemplo@correo.com"
+msgstr "example@email.com"
+
+msgid "Numero de Personas"
+msgstr "Number of People"
+
+msgid "Fecha Preferida"
+msgstr "Preferred Date"
+
+msgid "Horario Preferido"
+msgstr "Preferred Time"
+
+msgid "Manana (07:00 - 12:00)"
+msgstr "Morning (07:00 - 12:00)"
+
+msgid "Tarde (12:00 - 17:00)"
+msgstr "Afternoon (12:00 - 17:00)"
+
+msgid "Flexible"
+msgstr "Flexible"
+
+msgid "Comentarios o Requerimientos Especiales"
+msgstr "Comments or Special Requirements"
+
+msgid "Ej: Necesitamos guia en ingles, tenemos ninos pequenos, etc."
+msgstr "E.g.: We need an English guide, we have small children, etc."
+
+msgid "Total estimado:"
+msgstr "Estimated total:"
+
+msgid "Solicitar Cotizacion"
+msgstr "Request Quote"
+
+msgid "Tus datos estan seguros. Te contactaremos en menos de 24 horas."
+msgstr "Your data is secure. We will contact you within 24 hours."
+
+msgid "Cotizar Ahora"
+msgstr "Get Quote Now"
+
+msgid "Enviando..."
+msgstr "Sending..."

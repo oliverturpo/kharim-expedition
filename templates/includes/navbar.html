@@ -1,0 +1,25 @@
+{% load i18n %}
+<nav class="navbar navbar-expand-lg navbar-light navbar-minimal">
+    <button type="button" class="navbar-toggler" data-toggle="collapse" data-target="#navbarCollapse">
+        <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse justify-content-center" id="navbarCollapse">
+        <div class="navbar-nav py-0">
+            <a href="{% url 'core:index' %}" class="nav-item nav-link {% if request.resolver_match.url_name == 'index' %}active{% endif %}">{% translate "Inicio" %}</a>
+            <a href="{% url 'core:about' %}" class="nav-item nav-link {% if request.resolver_match.url_name == 'about' %}active{% endif %}">{% translate "Nosotros" %}</a>
+            <a href="{% url 'tours:salidas_diarias' %}" class="nav-item nav-link">{% translate "Salidas Diarias" %}</a>
+            <a href="{% url 'packages:list' %}" class="nav-item nav-link {% if 'packages' in request.resolver_match.namespace %}active{% endif %}">{% translate "Paquetes Turisticos" %}</a>
+            <div class="nav-item dropdown">
+                <a href="#" class="nav-link dropdown-toggle" data-toggle="dropdown">{% translate "Destinos" %}</a>
+                <div class="dropdown-menu border-0 rounded-0 m-0">
+                    <a href="{% url 'tours:destinations' %}" class="dropdown-item">{% translate "Lago Titicaca" %}</a>
+                    <a href="{% url 'tours:destinations' %}" class="dropdown-item">{% translate "Islas Flotantes" %}</a>
+                    <a href="{% url 'tours:destinations' %}" class="dropdown-item">{% translate "Isla Taquile" %}</a>
+                    <a href="{% url 'tours:destinations' %}" class="dropdown-item">{% translate "Sillustani" %}</a>
+                    <a href="{% url 'core:testimonials' %}" class="dropdown-item">{% translate "Testimonios" %}</a>
+                </div>
+            </div>
+            <a href="{% url 'contact:contact' %}" class="nav-item nav-link {% if 'contact' in request.resolver_match.namespace %}active{% endif %}">{% translate "Contacto" %}</a>
+        </div>
+    </div>
+</nav>

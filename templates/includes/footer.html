@@ -1,0 +1,71 @@
+{% load static %}
+<div class="container-fluid bg-dark text-white-50 py-5 px-sm-3 px-lg-5" style="margin-top: 90px;">
+    <div class="row pt-5">
+        <div class="col-lg-3 col-md-6 mb-5">
+            <a href="{% url 'core:index' %}" class="d-block mb-3">
+                <img src="{% static 'img/logo.svg' %}" alt="KHARIM EXPEDITION" style="max-width: 200px; height: auto;">
+            </a>
+            <p>Especialistas en experiencias únicas en el Lago Titicaca. Conectamos a viajeros con la magia y cultura del altiplano peruano desde hace más de 10 años.</p>
+            <h6 class="text-white text-uppercase mt-4 mb-3" style="letter-spacing: 5px;">Síguenos</h6>
+            <div class="d-flex justify-content-start">
+                <a class="btn btn-outline-primary btn-square mr-2" href="#"><i class="fab fa-facebook-f"></i></a>
+                <a class="btn btn-outline-primary btn-square mr-2" href="#"><i class="fab fa-instagram"></i></a>
+                <a class="btn btn-outline-primary btn-square mr-2" href="#"><i class="fab fa-whatsapp"></i></a>
+                <a class="btn btn-outline-primary btn-square" href="#"><i class="fab fa-youtube"></i></a>
+            </div>
+        </div>
+        <div class="col-lg-3 col-md-6 mb-5">
+            <h5 class="text-white text-uppercase mb-4" style="letter-spacing: 5px;">Nuestros Tours</h5>
+            <div class="d-flex flex-column justify-content-start">
+                <a class="text-white-50 mb-2" href="#"><i class="fa fa-angle-right mr-2"></i>Islas de los Uros</a>
+                <a class="text-white-50 mb-2" href="#"><i class="fa fa-angle-right mr-2"></i>Uros + Taquile</a>
+                <a class="text-white-50 mb-2" href="#"><i class="fa fa-angle-right mr-2"></i>Chullpas de Sillustani</a>
+                <a class="text-white-50 mb-2" href="#"><i class="fa fa-angle-right mr-2"></i>Isla Amantaní</a>
+                <a class="text-white-50 mb-2" href="#"><i class="fa fa-angle-right mr-2"></i>Tour Completo Puno</a>
+                <a class="text-white-50 mb-2" href="#"><i class="fa fa-angle-right mr-2"></i>Tours Privados</a>
+                <a class="text-white-50" href="#"><i class="fa fa-angle-right mr-2"></i>Paquetes Especiales</a>
+            </div>
+        </div>
+        <div class="col-lg-3 col-md-6 mb-5">
+            <h5 class="text-white text-uppercase mb-4" style="letter-spacing: 5px;">Enlaces Útiles</h5>
+            <div class="d-flex flex-column justify-content-start">
+                <a class="text-white-50 mb-2" href="{% url 'core:index' %}"><i class="fa fa-angle-right mr-2"></i>Inicio</a>
+                <a class="text-white-50 mb-2" href="{% url 'core:about' %}"><i class="fa fa-angle-right mr-2"></i>Nosotros</a>
+                <a class="text-white-50 mb-2" href="{% url 'tours:salidas_diarias' %}"><i class="fa fa-angle-right mr-2"></i>Salidas Diarias</a>
+                <a class="text-white-50 mb-2" href="{% url 'packages:list' %}"><i class="fa fa-angle-right mr-2"></i>Paquetes</a>
+                <a class="text-white-50 mb-2" href="{% url 'tours:destinations' %}"><i class="fa fa-angle-right mr-2"></i>Destinos</a>
+                <a class="text-white-50 mb-2" href="{% url 'core:testimonials' %}"><i class="fa fa-angle-right mr-2"></i>Testimonios</a>
+                <a class="text-white-50" href="{% url 'contact:contact' %}"><i class="fa fa-angle-right mr-2"></i>Contacto</a>
+            </div>
+        </div>
+        <div class="col-lg-3 col-md-6 mb-5">
+            <h5 class="text-white text-uppercase mb-4" style="letter-spacing: 5px;">Contáctanos</h5>
+            <p><i class="fa fa-map-marker-alt mr-2"></i>Jr. Lima 123, Puno, Perú</p>
+            <p><i class="fa fa-phone-alt mr-2"></i>+51 963 366 849</p>
+            <p><i class="fab fa-whatsapp mr-2"></i>+51 963 366 849</p>
+            <p><i class="fa fa-envelope mr-2"></i>cliver20oliver23@gmail.com</p>
+            <h6 class="text-white text-uppercase mt-4 mb-3" style="letter-spacing: 5px;">Newsletter</h6>
+            <div class="w-100">
+                <div class="input-group">
+                    <input type="text" class="form-control border-light" style="padding: 25px;" placeholder="Tu correo electrónico">
+                    <div class="input-group-append">
+                        <button class="btn btn-primary px-3">Suscribirse</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="container-fluid bg-dark text-white border-top py-4 px-sm-3 px-md-5" style="border-color: rgba(256, 256, 256, .1) !important;">
+    <div class="row">
+        <div class="col-lg-6 text-center text-md-left mb-3 mb-md-0">
+            <p class="m-0 text-white-50">Copyright &copy; <a href="#">Kharim Expedition</a>. Todos los derechos reservados.</p>
+        </div>
+        <div class="col-lg-6 text-center text-md-right">
+            <p class="m-0 text-white-50">
+                <a href="#" class="text-white-50">Términos y Condiciones</a> |
+                <a href="#" class="text-white-50">Política de Privacidad</a>
+            </p>
+        </div>
+    </div>
+</div>

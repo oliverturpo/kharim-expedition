@@ -1,0 +1,164 @@
+{
+  "es": {
+    "navbar": {
+      "inicio": "Inicio",
+      "nosotros": "Nosotros",
+      "salidas_diarias": "Salidas Diarias",
+      "paquetes": "Paquetes Turísticos",
+      "destinos": "Destinos",
+      "lago_titicaca": "Lago Titicaca",
+      "islas_flotantes": "Islas Flotantes",
+      "isla_taquile": "Isla Taquile",
+      "sillustani": "Sillustani",
+      "testimonios": "Testimonios",
+      "contacto": "Contacto"
+    },
+    "blog": {
+      "titulo_blog": "Descubre los Secretos del Altiplano",
+      "subtitulo_blog": "Blog de Viajes",
+      "mejor_epoca_titulo": "¿Cuándo es la mejor época para visitar el Lago Titicaca?",
+      "mejor_epoca_categoria": "Planificación",
+      "gastronomia_titulo": "Los sabores del altiplano: Guía gastronómica de Puno",
+      "gastronomia_categoria": "Gastronomía",
+      "fotografia_titulo": "Cómo capturar las mejores fotos del Lago Titicaca",
+      "fotografia_categoria": "Fotografía",
+      "chullpas_titulo": "El misterio de las Chullpas de Sillustani",
+      "chullpas_categoria": "Historia",
+      "presupuesto_titulo": "Viajar a Puno con presupuesto: Guía completa de costos",
+      "presupuesto_categoria": "Presupuesto",
+      "festividades_titulo": "Festividades de Puno: Calendario de celebraciones únicas",
+      "festividades_categoria": "Cultura",
+      "leer_mas": "Leer Más →"
+    },
+    "tours": {
+      "titulo_tours": "Nuestros Tours Más Populares",
+      "subtitulo_tours": "Experiencias Inolvidables",
+      "ver_detalles": "Ver Detalles",
+      "reservar": "Reservar Ahora",
+      "salidas_todos_dias": "Salidas Todos Los Días",
+      "precio": "Precio",
+      "duracion": "Duración",
+      "servicios": "Servicios"
+    },
+    "home": {
+      "bienvenida": "Bienvenido a KHARIM EXPEDITION",
+      "subtitulo": "Explora la magia del Lago Titicaca",
+      "descripcion": "Descubre las islas flotantes de los Uros, la rica historia de Taquile y la belleza natural del altiplano peruano."
+    },
+    "buttons": {
+      "reservar": "Reservar Ahora",
+      "contacto": "Contacto",
+      "leer_mas": "Leer Más",
+      "cerrar": "Cerrar",
+      "contacta": "Contáctanos para más información"
+    }
+  },
+  "en": {
+    "navbar": {
+      "inicio": "Home",
+      "nosotros": "About Us",
+      "salidas_diarias": "Daily Tours",
+      "paquetes": "Tour Packages",
+      "destinos": "Destinations",
+      "lago_titicaca": "Lake Titicaca",
+      "islas_flotantes": "Floating Islands",
+      "isla_taquile": "Taquile Island",
+      "sillustani": "Sillustani",
+      "testimonios": "Testimonials",
+      "contacto": "Contact"
+    },
+    "blog": {
+      "titulo_blog": "Discover the Secrets of the Altiplano",
+      "subtitulo_blog": "Travel Blog",
+      "mejor_epoca_titulo": "When is the best time to visit Lake Titicaca?",
+      "mejor_epoca_categoria": "Planning",
+      "gastronomia_titulo": "The flavors of the altiplano: Gastronomic guide to Puno",
+      "gastronomia_categoria": "Gastronomy",
+      "fotografia_titulo": "How to capture the best photos of Lake Titicaca",
+      "fotografia_categoria": "Photography",
+      "chullpas_titulo": "The mystery of the Sillustani Chullpas",
+      "chullpas_categoria": "History",
+      "presupuesto_titulo": "Travel to Puno on a budget: Complete cost guide",
+      "presupuesto_categoria": "Budget",
+      "festividades_titulo": "Puno festivities: Calendar of unique celebrations",
+      "festividades_categoria": "Culture",
+      "leer_mas": "Read More →"
+    },
+    "tours": {
+      "titulo_tours": "Our Most Popular Tours",
+      "subtitulo_tours": "Unforgettable Experiences",
+      "ver_detalles": "View Details",
+      "reservar": "Book Now",
+      "salidas_todos_dias": "Daily Tours",
+      "precio": "Price",
+      "duracion": "Duration",
+      "servicios": "Services"
+    },
+    "home": {
+      "bienvenida": "Welcome to KHARIM EXPEDITION",
+      "subtitulo": "Explore the magic of Lake Titicaca",
+      "descripcion": "Discover the floating islands of the Uros, the rich history of Taquile and the natural beauty of the Peruvian altiplano."
+    },
+    "buttons": {
+      "reservar": "Book Now",
+      "contacto": "Contact",
+      "leer_mas": "Read More",
+      "cerrar": "Close",
+      "contacta": "Contact us for more information"
+    }
+  },
+  "fr": {
+    "navbar": {
+      "inicio": "Accueil",
+      "nosotros": "À Propos",
+      "salidas_diarias": "Excursions Quotidiennes",
+      "paquetes": "Forfaits Touristiques",
+      "destinos": "Destinations",
+      "lago_titicaca": "Lac Titicaca",
+      "islas_flotantes": "Îles Flottantes",
+      "isla_taquile": "Île de Taquile",
+      "sillustani": "Sillustani",
+      "testimonios": "Témoignages",
+      "contacto": "Contact"
+    },
+    "blog": {
+      "titulo_blog": "Découvrez les Secrets de l'Altiplano",
+      "subtitulo_blog": "Blog de Voyage",
+      "mejor_epoca_titulo": "Quand est la meilleure période pour visiter le Lac Titicaca?",
+      "mejor_epoca_categoria": "Planification",
+      "gastronomia_titulo": "Les saveurs de l'altiplano: Guide gastronomique de Puno",
+      "gastronomia_categoria": "Gastronomie",
+      "fotografia_titulo": "Comment capturer les meilleures photos du Lac Titicaca",
+      "fotografia_categoria": "Photographie",
+      "chullpas_titulo": "Le mystère des Chullpas de Sillustani",
+      "chullpas_categoria": "Histoire",
+      "presupuesto_titulo": "Voyager à Puno avec un budget limité: Guide complet des coûts",
+      "presupuesto_categoria": "Budget",
+      "festividades_titulo": "Festivités de Puno: Calendrier de célébrations uniques",
+      "festividades_categoria": "Culture",
+      "leer_mas": "Lire la Suite →"
+    },
+    "tours": {
+      "titulo_tours": "Nos Visites Guidées les Plus Populaires",
+      "subtitulo_tours": "Expériences Inoubliables",
+      "ver_detalles": "Voir les Détails",
+      "reservar": "Réserver Maintenant",
+      "salidas_todos_dias": "Excursions Quotidiennes",
+      "precio": "Prix",
+      "duracion": "Durée",
+      "servicios": "Services"
+    },
+    "home": {
+      "bienvenida": "Bienvenue à KHARIM EXPEDITION",
+      "subtitulo": "Explorez la magie du Lac Titicaca",
+      "descripcion": "Découvrez les îles flottantes des Uros, la riche histoire de Taquile et la beauté naturelle de l'altiplano péruvien."
+    },
+    "buttons": {
+      "reservar": "Réserver Maintenant",
+      "contacto": "Contact",
+      "leer_mas": "Lire la Suite",
+      "cerrar": "Fermer",
+      "contacta": "Contactez-nous pour plus d'informations"
+    }
+  }
+}

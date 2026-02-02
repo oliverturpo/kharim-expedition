@@ -1,0 +1,1504 @@
+/* Estilos personalizados para Titicaca Tours */
+
+/* ============================================
+   CARRUSEL FULLSCREEN - ESTILO MODERNO
+   ============================================ */
+
+.carousel-fullscreen,
+.carousel-fullscreen .carousel-item,
+.carousel-fullscreen .carousel-item img {
+  height: calc(100vh - 250px);
+}
+
+.carousel-fullscreen .carousel-item img {
+  object-fit: cover;
+  width: 100%;
+  height: 100%;
+  filter: brightness(65%);
+}
+
+/* Texto del carrusel centrado */
+.carousel-fullscreen .carousel-caption {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  width: 100%;
+  color: #fff;
+  text-shadow: 2px 2px 15px rgba(0, 0, 0, 0.8);
+}
+
+.carousel-fullscreen .carousel-caption h4 {
+  font-size: 1.8rem;
+  color: #ffb703;
+  margin-bottom: 10px;
+  opacity: 0;
+  animation: fadeInDown 1.2s forwards;
+  animation-delay: 0.2s;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  font-weight: 500;
+}
+
+.carousel-fullscreen .carousel-caption h1 {
+  font-size: 4.5rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+  opacity: 0;
+  animation: fadeInUp 1.2s forwards;
+  animation-delay: 0.6s;
+  margin-bottom: 10px;
+  color: #fff;
+  text-shadow: 3px 3px 10px rgba(0, 0, 0, 0.5);
+  position: relative;
+}
+
+.carousel-fullscreen .carousel-caption h1::after {
+  content: '';
+  position: absolute;
+  bottom: -15px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100px;
+  height: 3px;
+  background: #ffb703;
+  animation: expandLine 1s forwards;
+  animation-delay: 1s;
+  opacity: 0;
+}
+
+.carousel-fullscreen .carousel-caption p {
+  font-size: 1.2rem;
+  margin-top: 30px;
+  opacity: 0;
+  animation: fadeIn 1s forwards;
+  animation-delay: 1s;
+  max-width: 600px;
+  margin-left: auto;
+  margin-right: auto;
+  line-height: 1.6;
+}
+
+/* Botón del carrusel */
+.btn-carousel {
+  background-color: #ffb703;
+  color: #000;
+  border: none;
+  padding: 14px 40px;
+  font-weight: 600;
+  border-radius: 50px;
+  margin-top: 25px;
+  opacity: 0;
+  animation: fadeIn 1.2s forwards;
+  animation-delay: 1.2s;
+  transition: 0.3s;
+  box-shadow: 0 4px 15px rgba(255, 183, 3, 0.3);
+  position: relative;
+  overflow: hidden;
+  z-index: 1;
+  text-decoration: none;
+  display: inline-block;
+}
+
+.btn-carousel::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+  transition: 0.5s;
+  z-index: -1;
+}
+
+.btn-carousel:hover {
+  background-color: #ffd166;
+  transform: scale(1.05);
+  box-shadow: 0 6px 20px rgba(255, 183, 3, 0.5);
+  color: #000;
+  text-decoration: none;
+}
+
+.btn-carousel:hover::before {
+  left: 100%;
+}
+
+/* Animaciones del carrusel */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(60px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeInDown {
+  from {
+    opacity: 0;
+    transform: translateY(-60px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes expandLine {
+  from {
+    width: 0;
+    opacity: 0;
+  }
+  to {
+    width: 100px;
+    opacity: 1;
+  }
+}
+
+/* Indicadores personalizados */
+.carousel-fullscreen .carousel-indicators {
+  bottom: 30px;
+}
+
+.carousel-fullscreen .carousel-indicators li {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  margin: 0 8px;
+  background-color: rgba(255, 255, 255, 0.5);
+  border: none;
+  transition: all 0.3s ease;
+}
+
+.carousel-fullscreen .carousel-indicators li.active {
+  background-color: #ffb703;
+  transform: scale(1.3);
+}
+
+/* Controles personalizados */
+.carousel-fullscreen .carousel-control-prev,
+.carousel-fullscreen .carousel-control-next {
+  width: 60px;
+  height: 60px;
+  background-color: rgba(0, 0, 0, 0.3);
+  border-radius: 50%;
+  top: 50%;
+  transform: translateY(-50%);
+  opacity: 0;
+  transition: all 0.3s ease;
+}
+
+.carousel-fullscreen:hover .carousel-control-prev,
+.carousel-fullscreen:hover .carousel-control-next {
+  opacity: 1;
+}
+
+.carousel-fullscreen .carousel-control-prev {
+  left: 30px;
+}
+
+.carousel-fullscreen .carousel-control-next {
+  right: 30px;
+}
+
+.carousel-fullscreen .carousel-control-prev-icon,
+.carousel-fullscreen .carousel-control-next-icon {
+  width: 25px;
+  height: 25px;
+}
+
+/* Eliminar espacio entre navbar y carrusel */
+#header-carousel {
+  margin-top: -30px !important;
+}
+
+/* Ajustar el buscador para que quepa en primera pantalla */
+.booking {
+  margin-top: 0 !important;
+  padding-top: 15px !important;
+  padding-bottom: 15px !important;
+}
+
+.booking .form-control,
+.booking .custom-select {
+  height: 45px !important;
+  font-size: 14px !important;
+}
+
+.booking .btn {
+  height: 45px !important;
+  font-size: 14px !important;
+  padding: 0 25px !important;
+}
+
+/* Responsive del carrusel */
+@media (max-width: 768px) {
+  .carousel-fullscreen .carousel-caption h1 {
+    font-size: 2.5rem;
+  }
+  .carousel-fullscreen .carousel-caption h4 {
+    font-size: 1.2rem;
+  }
+  .carousel-fullscreen .carousel-caption p {
+    font-size: 1rem;
+    padding: 0 15px;
+  }
+  .carousel-fullscreen .carousel-control-prev,
+  .carousel-fullscreen .carousel-control-next {
+    width: 45px;
+    height: 45px;
+  }
+  .carousel-fullscreen .carousel-control-prev {
+    left: 15px;
+  }
+  .carousel-fullscreen .carousel-control-next {
+    right: 15px;
+  }
+}
+
+@media (max-width: 576px) {
+  .carousel-fullscreen .carousel-caption h1 {
+    font-size: 2rem;
+  }
+  .carousel-fullscreen .carousel-caption h4 {
+    font-size: 1rem;
+  }
+  .btn-carousel {
+    padding: 12px 30px;
+    font-size: 0.9rem;
+  }
+}
+
+/* ============================================
+   SALIDAS DIARIAS - TARJETAS CON HOVER
+   ============================================ */
+
+.tour-card {
+  position: relative;
+  width: 100%;
+  height: 280px;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+  transition: transform 0.3s ease;
+  cursor: pointer;
+}
+
+.tour-card:hover {
+  transform: scale(1.02);
+}
+
+.tour-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: opacity 0.5s ease;
+}
+
+.tour-title {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding-bottom: 20px;
+  background: linear-gradient(to top, rgba(0,0,0,0.6), transparent);
+  color: #fff;
+  font-size: 1.4rem;
+  font-weight: 600;
+  text-shadow: 0 3px 10px rgba(0, 0, 0, 0.9);
+  transition: opacity 0.5s ease;
+}
+
+.tour-title h2 {
+  margin: 0;
+  padding: 0 20px;
+  text-align: center;
+  color: #fff;
+  text-shadow: 0 3px 10px rgba(0, 0, 0, 0.9);
+}
+
+.tour-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 1.5rem;
+  background: rgba(0, 0, 0, 0.75);
+  color: #fff;
+  opacity: 0;
+  transition: opacity 0.5s ease;
+  pointer-events: none; /* NO bloquear clicks cuando está invisible */
+  z-index: 10; /* Poner encima de la imagen */
+}
+
+.tour-overlay h2 {
+  margin-bottom: 0.5rem;
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: #fff;
+}
+
+.tour-overlay p {
+  font-size: 0.85rem;
+  line-height: 1.5;
+  margin-bottom: 0.8rem;
+}
+
+.tour-price-tag {
+  background: #7AB730;
+  color: #fff;
+  padding: 8px 20px;
+  border-radius: 25px;
+  font-weight: bold;
+  font-size: 1.2rem;
+  margin-bottom: 0.8rem;
+  display: inline-block;
+}
+
+/* Botón "Reservar Ahora" */
+.tour-btn {
+  display: inline-block;
+  padding: 0.6rem 1.5rem;
+  background: #ffcc00;
+  color: #222;
+  border-radius: 30px;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.9rem;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: all 0.4s ease;
+  position: relative;
+  z-index: 100; /* ASEGURAR QUE ESTÉ ENCIMA DE TODO */
+  cursor: pointer;
+}
+
+.tour-card:hover img {
+  opacity: 0.6;
+}
+
+.tour-card:hover .tour-title {
+  opacity: 0;
+}
+
+.tour-card:hover .tour-overlay {
+  opacity: 1;
+  pointer-events: auto; /* Permitir clicks cuando esté visible */
+}
+
+/* animación del botón */
+.tour-card:hover .tour-btn {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.tour-btn:hover {
+  background: #ffdb4d;
+  transform: scale(1.05);
+  color: #222;
+  text-decoration: none;
+}
+
+/* ============================================
+   ITINERARIOS
+   ============================================ */
+
+.itinerary-card {
+  border-radius: 10px;
+  overflow: hidden;
+  margin-bottom: 30px;
+}
+
+.itinerary-header {
+  border-bottom: 3px solid #5a8c22;
+}
+
+.itinerary-header h4 {
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.itinerary-header small {
+  opacity: 0.9;
+}
+
+.itinerary-body {
+  max-height: 500px;
+  overflow-y: auto;
+}
+
+.itinerary-item {
+  display: flex;
+  margin-bottom: 20px;
+  padding-bottom: 20px;
+  border-bottom: 1px dashed #e0e0e0;
+}
+
+.itinerary-item:last-child {
+  border-bottom: none;
+  margin-bottom: 0;
+  padding-bottom: 0;
+}
+
+.time-badge {
+  background-color: #7AB730;
+  color: white;
+  padding: 8px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+  height: fit-content;
+  min-width: 75px;
+  text-align: center;
+  margin-right: 15px;
+  flex-shrink: 0;
+}
+
+.itinerary-content h6 {
+  font-size: 16px;
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 5px;
+}
+
+.itinerary-content p {
+  font-size: 14px;
+  color: #666;
+  margin: 0;
+  line-height: 1.6;
+}
+
+/* Scrollbar personalizado para itinerarios */
+.itinerary-body::-webkit-scrollbar {
+  width: 6px;
+}
+
+.itinerary-body::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 10px;
+}
+
+.itinerary-body::-webkit-scrollbar-thumb {
+  background: #7AB730;
+  border-radius: 10px;
+}
+
+.itinerary-body::-webkit-scrollbar-thumb:hover {
+  background: #5a8c22;
+}
+
+/* ============================================
+   RESPONSIVE
+   ============================================ */
+
+@media (max-width: 768px) {
+  .daily-tours-container {
+    padding: 15px;
+  }
+
+  .daily-tour-card {
+    max-width: 280px;
+    margin: 20px auto;
+  }
+
+  .daily-tour-card .tour-image {
+    width: 240px;
+    height: 240px;
+  }
+
+  .itinerary-item {
+    flex-direction: column;
+  }
+
+  .time-badge {
+    margin-bottom: 10px;
+    margin-right: 0;
+  }
+}
+
+/* ============================================
+   ANIMACIONES ADICIONALES
+   ============================================ */
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.daily-tour-card:hover .tour-content {
+  animation: fadeInUp 0.4s ease-out;
+}
+
+/* Efecto hover en las imágenes */
+.daily-tour-card .tour-image img {
+  transition: transform 0.3s ease-in-out;
+}
+
+.daily-tour-card:hover .tour-image img {
+  transform: scale(1.05);
+}
+
+/* ============================================
+   LOGO PRINCIPAL - ESTRUCTURA OPTIMIZADA
+   ============================================ */
+
+/* Contenedor general del logo */
+.header-logo {
+  display: flex !important;
+  justify-content: center;
+  align-items: center;
+  padding: 5px 0 0 0 !important;
+  margin: 0 !important;
+  background-color: #FFB703 !important;
+  width: 100% !important;
+  max-width: none !important;
+  position: relative !important;
+  z-index: 10 !important;
+}
+
+/* Imagen del logo */
+.header-logo img {
+  height: 220px !important;        /* TAMAÑO PERFECTO */
+  width: auto !important;
+  max-height: none !important;
+  max-width: none !important;
+  min-height: 220px !important;
+  display: block !important;
+  margin: 0 auto !important;
+}
+
+/* Bloque superior (correo, teléfono, redes) - SÚPER DELGADO */
+.top-bar {
+  padding: 0 !important;
+  margin: 0 !important;
+  min-height: auto !important;
+  position: relative !important;
+  z-index: 15 !important;
+}
+
+.top-bar .container {
+  padding-top: 1px !important;
+  padding-bottom: 1px !important;
+}
+
+.top-bar p {
+  margin: 0 !important;
+  padding: 1px 0 !important;
+  font-size: 12px !important;
+  line-height: 1 !important;
+}
+
+.top-bar .d-inline-flex {
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+.top-bar a {
+  padding: 1px 6px !important;
+  font-size: 12px !important;
+}
+
+.top-bar i {
+  font-size: 11px !important;
+}
+
+/* Menú de navegación debajo del logo - PEGADO */
+.navbar {
+  margin: 0 !important;
+  padding: 2px 0 !important;
+}
+
+/* Eliminar espacio del contenedor del navbar */
+.nav-bar {
+  margin: 0 !important;
+  padding: 0 !important;
+  position: relative !important;
+  z-index: 5 !important;
+}
+
+.container-fluid.nav-bar {
+  margin-top: 0 !important;
+  padding-top: 0 !important;
+}
+
+.nav-bar .container-lg {
+  position: relative !important;
+  z-index: 5 !important;
+}
+
+/* Si aún queda espacio, puedes ajustar más */
+header {
+  margin-bottom: 0;
+}
+
+/* RESPONSIVE DESACTIVADO - SOLO PC POR AHORA */
+
+/* ============================================
+   NAVBAR - ANIMADO Y CON ESTILO
+   ============================================ */
+
+/* Navbar minimalista flotante */
+nav.navbar.navbar-minimal {
+  background: #ffffff !important;
+}
+
+.navbar-minimal {
+  padding: 4px 8px !important;
+  width: fit-content !important;
+  max-width: 100% !important;
+  background-color: #ffffff !important;
+  background: #ffffff !important;
+  display: flex !important;
+  justify-content: center !important;
+  border-radius: 12px !important;
+  box-shadow: 0 4px 20px rgba(122, 183, 48, 0.1), 0 0 0 1px rgba(122, 183, 48, 0.15) !important;
+  backdrop-filter: blur(10px);
+  animation: slideInDown 0.6s ease-out !important;
+  border: 1px solid rgba(122, 183, 48, 0.2) !important;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1) !important;
+  margin: -20px auto 0 auto !important;
+  position: relative !important;
+  z-index: 100 !important;
+}
+
+/* Contenedor del navbar */
+nav.navbar {
+  width: fit-content !important;
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  margin: 0 auto !important;
+  text-align: center !important;
+  display: block !important;
+}
+
+/* Efecto hover en el navbar */
+.navbar-minimal:hover {
+  box-shadow: 0 8px 30px rgba(122, 183, 48, 0.15), 0 0 0 1px rgba(122, 183, 48, 0.25) !important;
+  background: #ffffff !important;
+  transform: translateY(-2px);
+}
+
+/* Animación de entrada */
+@keyframes slideInDown {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Navegación - solo el ancho necesario */
+.navbar-nav {
+  display: flex !important;
+  gap: 2px !important;
+  width: auto !important;
+}
+
+.navbar-nav .nav-item {
+  text-align: center;
+  position: relative;
+}
+
+/* Enlaces del navbar con animación */
+.navbar-nav .nav-link {
+  font-weight: 600 !important;
+  font-size: 12px !important;
+  padding: 4px 8px !important;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+  color: #333 !important;
+  position: relative;
+  text-decoration: none !important;
+  display: inline-block !important;
+  border-radius: 6px !important;
+  animation: fadeInUp 0.6s ease-out backwards;
+}
+
+/* Animación escalonada para cada link */
+.navbar-nav .nav-item:nth-child(1) .nav-link {
+  animation-delay: 0.1s;
+}
+.navbar-nav .nav-item:nth-child(2) .nav-link {
+  animation-delay: 0.2s;
+}
+.navbar-nav .nav-item:nth-child(3) .nav-link {
+  animation-delay: 0.3s;
+}
+.navbar-nav .nav-item:nth-child(4) .nav-link {
+  animation-delay: 0.4s;
+}
+.navbar-nav .nav-item:nth-child(5) .nav-link {
+  animation-delay: 0.5s;
+}
+.navbar-nav .nav-item:nth-child(6) .nav-link {
+  animation-delay: 0.6s;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Efecto subrayado animado en hover */
+.navbar-nav .nav-link::after {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 0;
+  height: 3px;
+  background: linear-gradient(90deg, #7AB730, #5a8c22);
+  transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  border-radius: 2px;
+}
+
+/* Efecto before para el fondo */
+.navbar-nav .nav-link::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(122, 183, 48, 0.05);
+  border-radius: 6px;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  z-index: -1;
+}
+
+.navbar-nav .nav-link:hover {
+  color: #7AB730 !important;
+  transform: translateY(-2px);
+}
+
+.navbar-nav .nav-link:hover::before {
+  opacity: 1;
+}
+
+.navbar-nav .nav-link:hover::after {
+  width: 100%;
+}
+
+/* Link activo */
+.navbar-nav .nav-link.active {
+  color: #7AB730 !important;
+  font-weight: 700 !important;
+  background: rgba(122, 183, 48, 0.1) !important;
+}
+
+.navbar-nav .nav-link.active::after {
+  width: 100%;
+}
+
+.navbar-nav .nav-link.active::before {
+  opacity: 1;
+}
+
+/* Dropdown elegante con animación */
+.navbar-nav .dropdown .dropdown-menu {
+  border: none !important;
+  border-radius: 10px !important;
+  background: linear-gradient(135deg, #fff 0%, #f8f9fa 100%) !important;
+  box-shadow: 0 8px 24px rgba(122, 183, 48, 0.15), 0 0 0 1px rgba(122, 183, 48, 0.2) !important;
+  padding: 10px 0 !important;
+  margin-top: 8px !important;
+  animation: slideDownMenu 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+  border: 1px solid rgba(122, 183, 48, 0.2) !important;
+}
+
+@keyframes slideDownMenu {
+  from {
+    opacity: 0;
+    transform: translateY(-12px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.navbar-nav .dropdown .dropdown-item {
+  color: #333 !important;
+  padding: 10px 18px !important;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1) !important;
+  font-weight: 500;
+  font-size: 13px !important;
+  position: relative;
+  border-radius: 6px !important;
+  margin: 2px 6px !important;
+}
+
+.navbar-nav .dropdown .dropdown-item::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 3px;
+  height: 100%;
+  background: #7AB730;
+  border-radius: 6px;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.navbar-nav .dropdown .dropdown-item:hover {
+  background-color: rgba(122, 183, 48, 0.1) !important;
+  color: #7AB730 !important;
+  transform: translateX(5px);
+  padding-left: 25px !important;
+}
+
+.navbar-nav .dropdown .dropdown-item:hover::before {
+  opacity: 1;
+}
+
+.navbar-nav .dropdown .dropdown-item.active {
+  background-color: rgba(122, 183, 48, 0.15) !important;
+  color: #7AB730 !important;
+  font-weight: 600;
+}
+
+.navbar-nav .dropdown .dropdown-item.active::before {
+  opacity: 1;
+}
+
+/* ============================================
+   FIX: Navbar visibility on page-header pages
+   ============================================ */
+
+/* Ensure navbar wrapper has proper stacking context */
+body {
+  position: relative;
+  z-index: 0;
+}
+
+/* Ensure navbar is always visible on pages with page-header */
+.page-header {
+  position: relative;
+  z-index: 50; /* Lower than navbar's z-index of 100 */
+  margin-top: 0;
+  padding-top: 0;
+}
+
+/* Container for page-header should not clip navbar */
+.container-fluid.page-header {
+  overflow: visible !important;
+  margin-top: 0;
+  padding-top: 0;
+}
+
+/* Ensure navbar collapse is accessible */
+.navbar-collapse {
+  position: relative;
+  z-index: 101; /* Slightly higher than navbar to ensure dropdowns work */
+}
+
+/* Dropdown menu must be visible */
+.navbar-nav .dropdown .dropdown-menu {
+  position: absolute !important;
+  z-index: 102 !important; /* Higher than navbar and collapse */
+}
+
+/* Ensure navbar has proper positioning on all page types */
+nav.navbar.navbar-minimal {
+  position: relative !important;
+  z-index: 100 !important;
+  top: auto !important;
+  left: auto !important;
+  right: auto !important;
+}
+
+/* ============================================
+   BLOG - DESCUBRE LOS SECRETOS DEL ALTIPLANO
+   ============================================ */
+
+.blog-item {
+  background: #fff;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  animation: fadeInUp 0.6s ease-out backwards;
+  cursor: pointer;
+}
+
+.blog-item:nth-child(1) { animation-delay: 0.1s; }
+.blog-item:nth-child(2) { animation-delay: 0.2s; }
+.blog-item:nth-child(3) { animation-delay: 0.3s; }
+.blog-item:nth-child(4) { animation-delay: 0.4s; }
+.blog-item:nth-child(5) { animation-delay: 0.5s; }
+.blog-item:nth-child(6) { animation-delay: 0.6s; }
+
+.blog-item:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.2);
+}
+
+/* Imagen del blog */
+.blog-item img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+
+.blog-item:hover img {
+  transform: scale(1.08);
+  filter: brightness(0.85);
+}
+
+/* Badge de fecha */
+.blog-date {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  background: linear-gradient(135deg, #7AB730, #5a8c22);
+  color: #fff;
+  padding: 10px 12px;
+  border-radius: 8px;
+  text-align: center;
+  box-shadow: 0 4px 12px rgba(122, 183, 48, 0.3);
+  animation: slideInRight 0.6s ease-out backwards;
+}
+
+.blog-date h6 {
+  font-size: 18px;
+  margin: 0;
+}
+
+.blog-date small {
+  font-size: 10px;
+}
+
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* Contenido del blog */
+.blog-item .bg-white {
+  background: linear-gradient(135deg, #fff 0%, #fafafa 100%) !important;
+  transition: all 0.3s ease;
+}
+
+.blog-item:hover .bg-white {
+  background: linear-gradient(135deg, #f0f9e8 0%, #f8ffef 100%) !important;
+}
+
+/* Enlaces del blog */
+.blog-item a.text-primary {
+  font-weight: 600;
+  transition: all 0.3s ease;
+  position: relative;
+}
+
+.blog-item a.text-primary:hover {
+  color: #5a8c22 !important;
+  text-decoration: none !important;
+}
+
+/* Título del artículo */
+.blog-item .h5 {
+  font-weight: 700;
+  color: #333;
+  transition: all 0.3s ease;
+  line-height: 1.5;
+}
+
+.blog-item:hover .h5 {
+  color: #7AB730;
+}
+
+/* Botón leer más */
+.blog-read-more {
+  display: inline-block;
+  margin-top: 15px;
+  padding: 10px 20px;
+  background: linear-gradient(135deg, #7AB730, #5a8c22);
+  color: #fff;
+  text-decoration: none;
+  border-radius: 25px;
+  font-weight: 600;
+  font-size: 13px;
+  transition: all 0.3s ease;
+  opacity: 0;
+  transform: translateY(10px);
+}
+
+.blog-item:hover .blog-read-more {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.blog-read-more:hover {
+  background: linear-gradient(135deg, #5a8c22, #3d6a14);
+  text-decoration: none;
+  color: #fff;
+  transform: translateX(5px);
+  box-shadow: 0 4px 12px rgba(122, 183, 48, 0.3);
+}
+
+/* ============================================
+   BOTÓN FLOTANTE DE WHATSAPP
+   ============================================ */
+
+.whatsapp-float {
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  width: 60px;
+  height: 60px;
+  background-color: #25D366;
+  color: #fff;
+  border-radius: 50%;
+  text-align: center;
+  font-size: 32px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+  animation: pulse-whatsapp 2s infinite;
+}
+
+.whatsapp-float:hover {
+  background-color: #128C7E;
+  transform: scale(1.1);
+  color: #fff;
+  text-decoration: none;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
+}
+
+.whatsapp-float i {
+  line-height: 60px;
+}
+
+/* Animación de pulso */
+@keyframes pulse-whatsapp {
+  0% {
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3), 0 0 0 0 rgba(37, 211, 102, 0.7);
+  }
+  50% {
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3), 0 0 0 15px rgba(37, 211, 102, 0);
+  }
+  100% {
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3), 0 0 0 0 rgba(37, 211, 102, 0);
+  }
+}
+
+/* Responsive para móviles */
+@media (max-width: 768px) {
+  .whatsapp-float {
+    bottom: 20px;
+    right: 20px;
+    width: 55px;
+    height: 55px;
+    font-size: 28px;
+  }
+
+  .whatsapp-float i {
+    line-height: 55px;
+  }
+
+  /* Language Selector on Mobile */
+  .language-selector {
+    position: absolute;
+    right: 60px;
+  }
+}
+
+/* ============================================
+   LANGUAGE SELECTOR STYLES
+   ============================================ */
+
+.language-selector {
+  margin-left: auto;
+}
+
+.language-toggle {
+  text-decoration: none !important;
+  transition: transform 0.3s ease;
+  display: flex;
+  align-items: center;
+}
+
+.language-toggle:hover {
+  transform: scale(1.15);
+}
+
+.language-option {
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  padding: 10px 15px !important;
+}
+
+.language-option:hover {
+  background-color: rgba(122, 183, 48, 0.1) !important;
+  color: #7AB730 !important;
+}
+
+.language-option.active {
+  background-color: rgba(122, 183, 48, 0.15) !important;
+  color: #7AB730 !important;
+  font-weight: 600;
+}
+
+/* ============================================
+   RESPONSIVE DESIGN - MOBILE
+   ============================================ */
+
+/* Tablets y dispositivos medianos (768px - 991px) */
+@media (max-width: 991px) {
+  /* Topbar responsive en tablets */
+  .top-bar {
+    padding-top: 10px !important;
+    padding-bottom: 10px !important;
+  }
+
+  .top-bar p {
+    font-size: 0.9rem !important;
+    margin-bottom: 5px !important;
+  }
+
+  .top-bar a {
+    font-size: 0.95rem !important;
+  }
+
+  /* Logo más pequeño en tablets */
+  .header-logo img {
+    height: 160px !important;
+    min-height: 160px !important;
+  }
+
+  /* Ajustar carrusel en tablets */
+  .carousel-fullscreen,
+  .carousel-fullscreen .carousel-item,
+  .carousel-fullscreen .carousel-item img {
+    height: calc(100vh - 200px);
+  }
+
+  .carousel-fullscreen .carousel-caption h1 {
+    font-size: 2.5rem;
+  }
+
+  .carousel-fullscreen .carousel-caption h4 {
+    font-size: 1rem;
+  }
+
+  /* Reducir margen del formulario en tablets */
+  .bg-registration {
+    margin: 50px 0 !important;
+  }
+
+  /* Reducir iconos en features */
+  .bg-primary[style*="height: 100px"] {
+    height: 80px !important;
+    width: 80px !important;
+  }
+}
+
+/* Móviles y pantallas pequeñas (max-width: 767px) */
+@media (max-width: 767px) {
+  /* Topbar muy compacto en móviles */
+  .top-bar {
+    padding-top: 8px !important;
+    padding-bottom: 8px !important;
+    background-color: #f8f9fa !important;
+  }
+
+  .top-bar p {
+    font-size: 0.8rem !important;
+    margin-bottom: 4px !important;
+    line-height: 1.2 !important;
+  }
+
+  .top-bar a {
+    font-size: 0.85rem !important;
+    padding: 0px 8px !important;
+  }
+
+  .top-bar .d-inline-flex {
+    width: 100%;
+    flex-wrap: wrap;
+  }
+
+  /* Logo más pequeño en móviles */
+  .header-logo img {
+    height: 120px !important;
+    min-height: 120px !important;
+  }
+
+  /* Carrusel más pequeño en móviles */
+  .carousel-fullscreen,
+  .carousel-fullscreen .carousel-item,
+  .carousel-fullscreen .carousel-item img {
+    height: calc(100vh - 150px);
+  }
+
+  .carousel-fullscreen .carousel-caption h1 {
+    font-size: 1.8rem;
+    margin-bottom: 5px;
+  }
+
+  .carousel-fullscreen .carousel-caption h4 {
+    font-size: 0.9rem;
+  }
+
+  .carousel-fullscreen .carousel-caption p {
+    font-size: 0.85rem;
+    padding: 0 10px;
+  }
+
+  .btn-carousel {
+    padding: 10px 25px !important;
+    font-size: 0.85rem !important;
+    margin-top: 15px !important;
+  }
+
+  /* Reducir margen del formulario de reserva */
+  .bg-registration {
+    margin: 30px 0 !important;
+    padding: 20px !important;
+  }
+
+  .bg-registration .card-body {
+    padding: 20px !important;
+  }
+
+  /* Reducir padding del formulario */
+  .form-control {
+    padding: 12px 15px !important;
+  }
+
+  /* Reducir iconos en features */
+  .bg-primary[style*="height: 100px"] {
+    height: 70px !important;
+    width: 70px !important;
+  }
+
+  /* Imágenes de testimonios más pequeñas */
+  img[style*="width: 100px"] {
+    width: 70px !important;
+    height: 70px !important;
+  }
+
+  /* Altura del mapa reducida en móviles */
+  .gmap_canvas {
+    height: 250px !important;
+  }
+
+  /* Tarjetas de tours más compactas */
+  .tour-card {
+    height: 220px;
+  }
+
+  .tour-title {
+    font-size: 1rem;
+  }
+
+  /* Navbar más compacto en móviles */
+  .navbar-minimal {
+    padding: 3px 6px !important;
+    margin: -15px auto 0 auto !important;
+    position: relative !important;
+    z-index: 100 !important;
+  }
+
+  .navbar-nav {
+    gap: 1px !important;
+  }
+
+  .navbar-nav .nav-item {
+    text-align: center;
+    position: relative;
+  }
+
+  .navbar-nav .nav-link {
+    font-size: 11px !important;
+    padding: 3px 6px !important;
+    font-weight: 500 !important;
+  }
+
+  /* Ensure dropdown is visible on mobile */
+  .navbar-nav .dropdown .dropdown-menu {
+    z-index: 102 !important;
+    position: absolute !important;
+  }
+
+  /* Blog items más pequeños */
+  .blog-item img {
+    height: 150px;
+  }
+
+  /* Secciones padding reducido */
+  .container-fluid {
+    padding-left: 10px !important;
+    padding-right: 10px !important;
+  }
+
+  .container {
+    padding-left: 15px !important;
+    padding-right: 15px !important;
+  }
+
+  /* Reducir tamaño de títulos en secciones */
+  section h1 {
+    font-size: 1.8rem !important;
+  }
+
+  section h6 {
+    font-size: 0.85rem !important;
+  }
+
+  /* Icono de mapa grande */
+  .fa-map-marker-alt {
+    font-size: 32px !important;
+  }
+}
+
+/* Móviles muy pequeños (max-width: 480px) */
+@media (max-width: 480px) {
+  /* Topbar ultra compacto en móviles muy pequeños */
+  .top-bar {
+    padding-top: 5px !important;
+    padding-bottom: 5px !important;
+  }
+
+  .top-bar p {
+    font-size: 0.7rem !important;
+    margin-bottom: 2px !important;
+  }
+
+  .top-bar a {
+    font-size: 0.75rem !important;
+    padding: 0px 4px !important;
+  }
+
+  .top-bar .d-inline-flex {
+    justify-content: center;
+  }
+
+  /* Logo muy pequeño en móviles muy pequeños */
+  .header-logo img {
+    height: 90px !important;
+    min-height: 90px !important;
+  }
+
+  .carousel-fullscreen,
+  .carousel-fullscreen .carousel-item,
+  .carousel-fullscreen .carousel-item img {
+    height: calc(100vh - 120px);
+  }
+
+  .carousel-fullscreen .carousel-caption h1 {
+    font-size: 1.3rem;
+  }
+
+  .carousel-fullscreen .carousel-caption h4 {
+    font-size: 0.75rem;
+  }
+
+  .carousel-fullscreen .carousel-caption p {
+    font-size: 0.75rem;
+    display: none; /* Ocultar descripción en muy pequeños */
+  }
+
+  .btn-carousel {
+    padding: 8px 20px !important;
+    font-size: 0.75rem !important;
+  }
+
+  /* Muy pequeño: ocultar controles del carrusel */
+  .carousel-control-prev,
+  .carousel-control-next {
+    display: none !important;
+  }
+
+  /* Reducir más el navbar en móviles muy pequeños */
+  .navbar-minimal {
+    padding: 2px 4px !important;
+    margin: -12px auto 0 auto !important;
+    position: relative !important;
+    z-index: 100 !important;
+  }
+
+  .navbar-nav {
+    gap: 0px !important;
+  }
+
+  .navbar-nav .nav-link {
+    font-size: 9px !important;
+    padding: 2px 4px !important;
+    font-weight: 400 !important;
+  }
+
+  .navbar-nav .nav-item:nth-child(n+5) {
+    display: none; /* Ocultar últimas opciones en móvil muy pequeño */
+  }
+
+  .navbar-toggler {
+    display: block !important;
+    position: relative !important;
+    z-index: 101 !important;
+  }
+
+  /* Ensure dropdown is visible on very small mobile */
+  .navbar-nav .dropdown .dropdown-menu {
+    z-index: 102 !important;
+    position: absolute !important;
+  }
+
+  /* Reducir mucho el padding */
+  .py-5 {
+    padding-top: 20px !important;
+    padding-bottom: 20px !important;
+  }
+
+  .pt-5 {
+    padding-top: 20px !important;
+  }
+
+  .pb-5 {
+    padding-bottom: 20px !important;
+  }
+}

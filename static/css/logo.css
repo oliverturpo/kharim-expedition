@@ -1,0 +1,74 @@
+/* ============================================
+   ANIMACIÓN DE OLAS DEL MAR PARA EL LOGO
+   ============================================ */
+
+/* Animación principal del logo - Efecto de ola */
+.header-logo img {
+  animation: wave-motion 4s ease-in-out infinite !important;
+  transform-origin: center center;
+}
+
+/* Movimiento de ola - sube y baja suavemente como el mar */
+@keyframes wave-motion {
+  0% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  25% {
+    transform: translateY(-8px) rotate(1deg);
+  }
+  50% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  75% {
+    transform: translateY(-8px) rotate(-1deg);
+  }
+  100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+}
+
+/* Efecto de brillo/resplandor como reflejo del agua */
+.header-logo img {
+  filter: drop-shadow(0 0 10px rgba(122, 183, 48, 0.3));
+}
+
+/* ELIMINAR ZOOM AL PASAR EL MOUSE */
+.header-logo img:hover {
+  transform: none !important;
+  filter: drop-shadow(0 0 10px rgba(122, 183, 48, 0.3)) !important;
+}
+
+/* Efecto de onda que pasa por el logo */
+.header-logo::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.3),
+    transparent
+  );
+  animation: wave-shine 6s ease-in-out infinite;
+}
+
+@keyframes wave-shine {
+  0% {
+    left: -100%;
+  }
+  50% {
+    left: 100%;
+  }
+  100% {
+    left: 100%;
+  }
+}
+
+/* Hacer el contenedor relativo para el efecto de brillo */
+.header-logo {
+  position: relative;
+  overflow: hidden;
+}

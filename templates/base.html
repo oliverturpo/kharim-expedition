@@ -1,0 +1,139 @@
+{% load static %}
+{% load i18n %}
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="utf-8">
+    <title>{% block title %}KHARIM EXPEDITION | Agencia de Turismo en Puno - Perú{% endblock %}</title>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <meta content="Tours Puno, Lago Titicaca, Islas flotantes, Turismo Puno" name="keywords">
+    <meta content="Agencia de turismo en Puno especializada en tours al Lago Titicaca, Islas Flotantes de los Uros, Taquile y más destinos" name="description">
+
+    <!-- Favicon -->
+    <link href="{% static 'img/favicon.ico' %}" rel="icon">
+
+    <!-- Google Web Fonts -->
+    <link rel="preconnect" href="https://fonts.gstatic.com">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css" rel="stylesheet">
+
+    <!-- Libraries Stylesheet -->
+    <link href="{% static 'lib/owlcarousel/assets/owl.carousel.min.css' %}" rel="stylesheet">
+    <link href="{% static 'lib/tempusdominus/css/tempusdominus-bootstrap-4.min.css' %}" rel="stylesheet" />
+
+    <!-- Customized Bootstrap Stylesheet -->
+    <link href="{% static 'css/style.css' %}" rel="stylesheet">
+
+    <!-- Custom Stylesheet -->
+    <link href="{% static 'css/custom.css' %}" rel="stylesheet">
+
+    <!-- Logo Animation Stylesheet -->
+    <link href="{% static 'css/logo.css' %}" rel="stylesheet">
+
+    {% block extra_css %}{% endblock %}
+</head>
+
+<body>
+    <!-- Topbar Start -->
+    {% include 'includes/topbar.html' %}
+    <!-- Topbar End -->
+
+    <!-- Logo Section Start -->
+    {% include 'includes/logo.html' %}
+    <!-- Logo Section End -->
+
+    <!-- Navbar Start -->
+    {% include 'includes/navbar.html' %}
+    <!-- Navbar End -->
+
+    <!-- Content Block -->
+    {% block content %}
+    {% endblock %}
+
+    <!-- Footer Start -->
+    {% include 'includes/footer.html' %}
+    <!-- Footer End -->
+
+    <!-- Back to Top -->
+    <a href="#" class="btn btn-lg btn-primary btn-lg-square back-to-top"><i class="fa fa-angle-double-up"></i></a>
+
+    <!-- JavaScript Libraries -->
+    <script src="https://code.jquery.com/jquery-3.4.1.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/js/bootstrap.bundle.min.js"></script>
+    <script src="{% static 'lib/easing/easing.min.js' %}"></script>
+    <script src="{% static 'lib/owlcarousel/owl.carousel.min.js' %}"></script>
+    <script src="{% static 'lib/tempusdominus/js/moment.min.js' %}"></script>
+    <script src="{% static 'lib/tempusdominus/js/moment-timezone.min.js' %}"></script>
+    <script src="{% static 'lib/tempusdominus/js/tempusdominus-bootstrap-4.min.js' %}"></script>
+
+    <!-- Template Javascript -->
+    <script src="{% static 'js/main.js' %}"></script>
+
+    <!-- Custom Navigation Script -->
+    <script>
+    // Menu Toggle
+    const menuToggle = document.getElementById('menuToggle');
+    const modernNav = document.getElementById('modernNav');
+    const navOverlay = document.getElementById('navOverlay');
+
+    if (menuToggle && modernNav) {
+        menuToggle.addEventListener('click', function() {
+            this.classList.toggle('active');
+            modernNav.classList.toggle('active');
+        });
+    }
+
+    if (navOverlay) {
+        navOverlay.addEventListener('click', function() {
+            menuToggle.classList.remove('active');
+            modernNav.classList.remove('active');
+        });
+    }
+
+    // Cerrar menú al hacer clic en un enlace
+    document.querySelectorAll('.nav-link').forEach(link => {
+        link.addEventListener('click', function() {
+            if (!this.parentElement.classList.contains('has-dropdown')) {
+                if (menuToggle && modernNav) {
+                    menuToggle.classList.remove('active');
+                    modernNav.classList.remove('active');
+                }
+            }
+        });
+    });
+
+    // Scroll suave para enlaces internos (excluyendo botones de modal)
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function (e) {
+            const href = this.getAttribute('href');
+            // No interferir con botones que tengan data-tour-id o data-toggle
+            if (href !== '#' && !this.hasAttribute('data-tour-id') && !this.hasAttribute('data-toggle')) {
+                e.preventDefault();
+                const target = document.querySelector(href);
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            }
+        });
+    });
+    </script>
+
+    <!-- Botón flotante de WhatsApp -->
+    <a href="https://wa.me/51963366849?text={% if LANGUAGE_CODE == 'en' %}Hello,%20I%20need%20information%20about%20the%20tours{% else %}Hola,%20necesito%20información%20sobre%20los%20tours{% endif %}"
+       class="whatsapp-float"
+       target="_blank"
+       title="{% trans 'Contacto' %}">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    {% block extra_js %}{% endblock %}
+
+</body>
+
+</html>

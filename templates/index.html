@@ -1,0 +1,1536 @@
+{% extends 'base.html' %}
+{% load static %}
+{% load i18n %}
+
+{% block title %}KHARIM EXPEDITION | {% translate "Agencia de Turismo en Puno - Peru" %}{% endblock %}
+
+{% block extra_css %}
+<!-- International Telephone Input CSS -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/intl-tel-input@19.5.6/build/css/intlTelInput.css">
+<style>
+    .iti { width: 100%; }
+    .iti__flag-container { z-index: 2; }
+</style>
+{% endblock %}
+
+{% block content %}
+    <!-- Carousel Start -->
+    <div id="header-carousel" class="carousel slide carousel-fullscreen" data-ride="carousel" data-interval="5000">
+        <!-- Indicadores -->
+        <ol class="carousel-indicators">
+            <li data-target="#header-carousel" data-slide-to="0" class="active"></li>
+            <li data-target="#header-carousel" data-slide-to="1"></li>
+            <li data-target="#header-carousel" data-slide-to="2"></li>
+        </ol>
+
+        <div class="carousel-inner">
+            <!-- Slide 1: Islas Uros -->
+            <div class="carousel-item active">
+                <img src="{% static 'img/carousel-1.jpg' %}" alt="Islas Flotantes Uros - Puno">
+                <div class="carousel-caption">
+                    <h4>{% translate "Descubre el Encanto de los Uros" %}</h4>
+                    <h1>{% translate "Islas Flotantes del Lago Titicaca" %}</h1>
+                    <p>{% translate "Explora las fascinantes islas artificiales construidas con totora y conoce la cultura milenaria del pueblo Uro." %}</p>
+                </div>
+            </div>
+
+            <!-- Slide 2: Taquile -->
+            <div class="carousel-item">
+                <img src="{% static 'img/taquile.jpeg' %}" alt="Isla Taquile - Puno">
+                <div class="carousel-caption">
+                    <h4>{% translate "Vive la Tradicion Andina" %}</h4>
+                    <h1>{% translate "Isla Taquile" %}</h1>
+                    <p>{% translate "Sumergete en la autenticidad de la cultura quechua y admira sus impresionantes textiles declarados Patrimonio Cultural Inmaterial de la Humanidad." %}</p>
+                </div>
+            </div>
+
+            <!-- Slide 3: Sillustani -->
+            <div class="carousel-item">
+                <img src="https://www.peru.travel/Contenido/Atractivo/Imagen/es/19/1.2/InformacionGeneral/Vista%20arquitectonica.jpg" alt="Sillustani - Puno">
+                <div class="carousel-caption">
+                    <h4>{% translate "Historia y Misticismo" %}</h4>
+                    <h1>{% translate "Chullpas de Sillustani" %}</h1>
+                    <p>{% translate "Descubre las imponentes torres funerarias preincaicas ubicadas a orillas de la laguna Umayo, con vistas panoramicas espectaculares." %}</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Controles -->
+        <a class="carousel-control-prev" href="#" role="button" data-target="#header-carousel" data-slide="prev">
+            <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+            <span class="sr-only">{% translate "Anterior" %}</span>
+        </a>
+        <a class="carousel-control-next" href="#" role="button" data-target="#header-carousel" data-slide="next">
+            <span class="carousel-control-next-icon" aria-hidden="true"></span>
+            <span class="sr-only">{% translate "Siguiente" %}</span>
+        </a>
+    </div>
+    <!-- Carousel End -->
+
+    <!-- Salidas Diarias Start -->
+    <div id="salidas" class="container-fluid py-5">
+        <div class="container pt-5 pb-3">
+            <div class="text-center mb-3 pb-3">
+                <h6 class="text-primary text-uppercase" style="letter-spacing: 5px;">{% translate "Tours Diarios" %}</h6>
+                <h1>{% translate "Salidas Todos Los Dias" %}</h1>
+                <p>{% translate "Tours garantizados con salida diaria desde Puno" %}</p>
+            </div>
+            <div class="row">
+                <!-- TOUR 1: ISLAS UROS -->
+                <div class="col-lg-4 col-md-6 col-sm-12 mb-4">
+                    <div class="tour-card">
+                        <img src="https://images.unsplash.com/photo-1589802829985-817e51171b92?auto=format&fit=crop&w=800&q=80" alt="Islas Flotantes Uros">
+                        <div class="tour-overlay">
+                            <h2>{% translate "Islas Flotantes de los Uros" %}</h2>
+                            <p><strong>{% translate "Salidas" %}:</strong> 09:00 - 12:00 - 15:00<br>
+                            {% translate "Visita las famosas islas artificiales de totora. Tour con salidas multiples durante el dia." %}</p>
+                            <div class="tour-price-tag">S/ 40</div>
+                            <button class="tour-btn" onclick="openTourModal('uros')">{% translate "Reservar Ahora" %}</button>
+                        </div>
+                        <div class="tour-title">
+                            <h2>{% translate "Islas Uros" %}</h2>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TOUR 2: UROS + TAQUILE -->
+                <div class="col-lg-4 col-md-6 col-sm-12 mb-4">
+                    <div class="tour-card">
+                        <img src="https://images.unsplash.com/photo-1526392060635-9d6019884377?auto=format&fit=crop&w=800&q=80" alt="Uros Taquile">
+                        <div class="tour-overlay">
+                            <h2>{% translate "Uros + Taquile Full Day" %}</h2>
+                            <p><strong>{% translate "Salida" %}:</strong> 07:00 - {% translate "Retorno" %}: 16:00<br>
+                            {% translate "Tour completo con lancha veloz. Incluye almuerzo tipico en Taquile." %}</p>
+                            <div class="tour-price-tag">S/ 110</div>
+                            <button class="tour-btn" onclick="openTourModal('taquile')">{% translate "Reservar Ahora" %}</button>
+                        </div>
+                        <div class="tour-title">
+                            <h2>{% translate "Uros + Taquile" %}</h2>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TOUR 3: UROS + TAQUILE + AMANTANI -->
+                <div class="col-lg-4 col-md-6 col-sm-12 mb-4">
+                    <div class="tour-card">
+                        <img src="https://images.unsplash.com/photo-1501594907352-04cda38ebc29?auto=format&fit=crop&w=800&q=80" alt="Amantani">
+                        <div class="tour-overlay">
+                            <h2>{% translate "Uros+Taquile+Amantani 2D/1N" %}</h2>
+                            <p><strong>{% translate "Salida" %}:</strong> 07:00 | <strong>{% translate "Duracion" %}:</strong> {% translate "2 dias / 1 noche" %}<br>
+                            {% translate "Turismo vivencial con hospedaje familiar. Todas las comidas incluidas." %}</p>
+                            <div class="tour-price-tag">S/ 180</div>
+                            <button class="tour-btn" onclick="openTourModal('amantani')">{% translate "Reservar Ahora" %}</button>
+                        </div>
+                        <div class="tour-title">
+                            <h2>{% translate "Amantani 2D/1N" %}</h2>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 col-md-6 col-sm-12 mb-4">
+                    <div class="tour-card">
+                        <img src="data:image/jpeg;base64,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" alt="City Tour Puno">
+                        <div class="tour-overlay">
+                            <h2>City Tour Puno</h2>
+                            <p><strong>Salida:</strong> 9:00 AM | <strong>Duración:</strong> 3 horas<br>
+                            Recorre los principales atractivos de Puno: Catedral, Mirador Kuntur Wasi y más.</p>
+                            <div class="tour-price-tag">S/ 30</div>
+                            <button class="tour-btn" onclick="openTourModal('city-puno')">{% translate "Reservar Ahora" %}</button>
+                        </div>
+                        <div class="tour-title">
+                            <h2>City Tour Puno</h2>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 col-md-6 col-sm-12 mb-4">
+                    <div class="tour-card">
+                        <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?auto=format&fit=crop&w=800&q=80" alt="Ruta Aymara">
+                        <div class="tour-overlay">
+                            <h2>Ruta Aymara</h2>
+                            <p><strong>Servicio:</strong> Compartido | <strong>Duración:</strong> Full Day<br>
+                            Explora chullpas de Sillustani y comunidades aymaras auténticas.</p>
+                            <div class="tour-price-tag">S/ 100</div>
+                            <button class="tour-btn" onclick="openTourModal('ruta-aymara')">{% translate "Reservar Ahora" %}</button>
+                        </div>
+                        <div class="tour-title">
+                            <h2>Ruta Aymara</h2>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 col-md-6 col-sm-12 mb-4">
+                    <div class="tour-card">
+                        <img src="https://images.unsplash.com/photo-1439066615861-d1af74d74000?auto=format&fit=crop&w=800&q=80" alt="Salar de Uyuni">
+                        <div class="tour-overlay">
+                            <h2>Salar de Uyuni 3D/2N</h2>
+                            <p><strong>Servicio:</strong> Compartido | <strong>Duración:</strong> 3 días/2 noches<br>
+                            Aventura única al espejo del cielo más grande del mundo.</p>
+                            <div class="tour-price-tag">S/ 170</div>
+                            <button class="tour-btn" onclick="openTourModal('salar-uyuni')">{% translate "Reservar Ahora" %}</button>
+                        </div>
+                        <div class="tour-title">
+                            <h2>Salar de Uyuni</h2>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Salidas Diarias End -->
+
+
+        <!-- Feature Start -->
+    <div class="container-fluid pb-5">
+        <div class="container pb-5">
+            <div class="row">
+                <div class="col-lg-4 col-md-6 col-sm-12">
+                    <div class="d-flex mb-4 mb-lg-0">
+                        <div class="d-flex flex-shrink-0 align-items-center justify-content-center bg-primary mr-3" style="height: 100px; width: 100px;">
+                            <i class="fa fa-2x fa-money-bill-wave text-white"></i>
+                        </div>
+                        <div class="d-flex flex-column">
+                            <h5 class="">{% translate "Precios Competitivos" %}</h5>
+                            <p class="m-0">{% translate "Ofrecemos las mejores tarifas en tours al Lago Titicaca, Islas Uros, Taquile y Sillustani sin comprometer la calidad del servicio." %}</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 col-sm-12">
+                    <div class="d-flex mb-4 mb-lg-0">
+                        <div class="d-flex flex-shrink-0 align-items-center justify-content-center bg-primary mr-3" style="height: 100px; width: 100px;">
+                            <i class="fa fa-2x fa-user-check text-white"></i>
+                        </div>
+                        <div class="d-flex flex-column">
+                            <h5 class="">{% translate "Guias Especializados" %}</h5>
+                            <p class="m-0">{% translate "Nuestros guias locales certificados conocen profundamente la cultura, historia y tradiciones del altiplano puneno." %}</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 col-sm-12">
+                    <div class="d-flex mb-4 mb-lg-0">
+                        <div class="d-flex flex-shrink-0 align-items-center justify-content-center bg-primary mr-3" style="height: 100px; width: 100px;">
+                            <i class="fa fa-2x fa-shield-alt text-white"></i>
+                        </div>
+                        <div class="d-flex flex-column">
+                            <h5 class="">{% translate "Seguridad Garantizada" %}</h5>
+                            <p class="m-0">{% translate "Priorizamos tu seguridad con transporte certificado, equipos de emergencia y protocolos establecidos para altitud." %}</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Feature End -->
+
+
+    
+
+
+        <!-- Service Start -->
+    <div class="container-fluid py-5">
+        <div class="container pt-5 pb-3">
+            <div class="text-center mb-3 pb-3">
+                <h6 class="text-primary text-uppercase" style="letter-spacing: 5px;">{% translate "Servicios" %}</h6>
+                <h1>{% translate "Servicios Integrales de Turismo" %}</h1>
+            </div>
+            <div class="row">
+                <div class="col-lg-4 col-md-6 col-sm-12 mb-4">
+                    <div class="service-item bg-white text-center mb-2 py-5 px-4">
+                        <i class="fa fa-2x fa-map-marked-alt mx-auto mb-4"></i>
+                        <h5 class="mb-2">{% translate "Tours Personalizados" %}</h5>
+                        <p class="m-0">{% translate "Diseñamos itinerarios a medida segun tus intereses, tiempo y presupuesto." %}</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 col-sm-12 mb-4">
+                    <div class="service-item bg-white text-center mb-2 py-5 px-4">
+                        <i class="fa fa-2x fa-ticket-alt mx-auto mb-4"></i>
+                        <h5 class="mb-2">{% translate "Reserva de Entradas" %}</h5>
+                        <p class="m-0">{% translate "Gestionamos tus entradas a museos, sitios arqueologicos y atracciones locales." %}</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 col-sm-12 mb-4">
+                    <div class="service-item bg-white text-center mb-2 py-5 px-4">
+                        <i class="fa fa-2x fa-hotel mx-auto mb-4"></i>
+                        <h5 class="mb-2">{% translate "Reserva de Hospedaje" %}</h5>
+                        <p class="m-0">{% translate "Te ayudamos a encontrar el alojamiento perfecto segun tus necesidades en Puno." %}</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 col-sm-12 mb-4">
+                    <div class="service-item bg-white text-center mb-2 py-5 px-4">
+                        <i class="fa fa-2x fa-utensils mx-auto mb-4"></i>
+                        <h5 class="mb-2">{% translate "Experiencias Gastronomicas" %}</h5>
+                        <p class="m-0">{% translate "Tours culinarios para degustar la autentica comida altiplanica y del Lago Titicaca." %}</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 col-sm-12 mb-4">
+                    <div class="service-item bg-white text-center mb-2 py-5 px-4">
+                        <i class="fa fa-2x fa-camera mx-auto mb-4"></i>
+                        <h5 class="mb-2">{% translate "Tours Fotograficos" %}</h5>
+                        <p class="m-0">{% translate "Itinerarios disenados para capturar los mejores paisajes y momentos culturales." %}</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 col-sm-12 mb-4">
+                    <div class="service-item bg-white text-center mb-2 py-5 px-4">
+                        <i class="fa fa-2x fa-hands-helping mx-auto mb-4"></i>
+                        <h5 class="mb-2">{% translate "Asistencia 24/7" %}</h5>
+                        <p class="m-0">{% translate "Soporte continuo durante tu estadia para cualquier consulta o emergencia." %}</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Service End -->
+
+
+        <!-- Packages Start -->
+    <div class="container-fluid py-5">
+        <div class="container pt-5 pb-3">
+            <div class="text-center mb-3 pb-3">
+                <h6 class="text-primary text-uppercase" style="letter-spacing: 5px;">{% translate "Paquetes" %}</h6>
+                <h1>{% translate "Nuestros Tours Mas Populares" %}</h1>
+            </div>
+            <div class="row">
+                <div class="col-lg-4 col-md-6 col-sm-12 mb-4">
+                    <div class="package-item bg-white mb-2">
+                        <img class="img-fluid" src="{% static 'img/taquile.jpeg' %}" alt="Tour Islas de los Uros">
+                        <div class="p-4">
+                            <div class="d-flex justify-content-between mb-3">
+                                <small class="m-0"><i class="fa fa-map-marker-alt text-primary mr-2"></i>{% translate "Lago Titicaca" %}</small>
+                                <small class="m-0"><i class="fa fa-calendar-alt text-primary mr-2"></i>{% translate "1/2 dia" %}</small>
+                                <small class="m-0"><i class="fa fa-user text-primary mr-2"></i>{% translate "Grupo" %}</small>
+                            </div>
+                            <h5 class="text-decoration-none">{% translate "Tour Islas Flotantes de los Uros" %}</h5>
+                            <div class="border-top mt-4 pt-4">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <h6 class="m-0"><i class="fa fa-star text-primary mr-2"></i>4.8 <small>(120)</small></h6>
+                                    <h5 class="m-0">S/ 40</h5>
+                                </div>
+                                <button class="btn btn-primary btn-sm mt-3 w-100" onclick="openTourModal('uros')">{% translate "Ver Detalles" %}</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 col-sm-12 mb-4">
+                    <div class="package-item bg-white mb-2">
+                        <img class="img-fluid" src="{% static 'img/uros.jpg' %}" alt="Tour Uros y Taquile">
+                        <div class="p-4">
+                            <div class="d-flex justify-content-between mb-3">
+                                <small class="m-0"><i class="fa fa-map-marker-alt text-primary mr-2"></i>{% translate "Lago Titicaca" %}</small>
+                                <small class="m-0"><i class="fa fa-calendar-alt text-primary mr-2"></i>{% translate "1 dia" %}</small>
+                                <small class="m-0"><i class="fa fa-user text-primary mr-2"></i>{% translate "Grupo" %}</small>
+                            </div>
+                            <h5 class="text-decoration-none">{% translate "Tour Completo Uros + Taquile" %}</h5>
+                            <div class="border-top mt-4 pt-4">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <h6 class="m-0"><i class="fa fa-star text-primary mr-2"></i>4.9 <small>(95)</small></h6>
+                                    <h5 class="m-0">S/ 110</h5>
+                                </div>
+                                <button class="btn btn-primary btn-sm mt-3 w-100" onclick="openTourModal('taquile')">{% translate "Ver Detalles" %}</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 col-sm-12 mb-4">
+                    <div class="package-item bg-white mb-2">
+                        <img class="img-fluid" src="{% static 'img/taquile.jpeg' %}" alt="Tour Sillustani">
+                        <div class="p-4">
+                            <div class="d-flex justify-content-between mb-3">
+                                <small class="m-0"><i class="fa fa-map-marker-alt text-primary mr-2"></i>{% translate "Laguna Umayo" %}</small>
+                                <small class="m-0"><i class="fa fa-calendar-alt text-primary mr-2"></i>{% translate "1/2 dia" %}</small>
+                                <small class="m-0"><i class="fa fa-user text-primary mr-2"></i>{% translate "Grupo" %}</small>
+                            </div>
+                            <h5 class="text-decoration-none">{% translate "Tour Chullpas de Sillustani" %}</h5>
+                            <div class="border-top mt-4 pt-4">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <h6 class="m-0"><i class="fa fa-star text-primary mr-2"></i>4.7 <small>(80)</small></h6>
+                                    <h5 class="m-0">S/ 100</h5>
+                                </div>
+                                <button class="btn btn-primary btn-sm mt-3 w-100" onclick="openTourModal('ruta-aymara')">{% translate "Ver Detalles" %}</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 col-sm-12 mb-4">
+                    <div class="package-item bg-white mb-2">
+                        <img class="img-fluid" src="data:image/jpeg;base64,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" alt="Tour Amantaní">
+                        <div class="p-4">
+                            <div class="d-flex justify-content-between mb-3">
+                                <small class="m-0"><i class="fa fa-map-marker-alt text-primary mr-2"></i>Lago Titicaca</small>
+                                <small class="m-0"><i class="fa fa-calendar-alt text-primary mr-2"></i>2 días</small>
+                                <small class="m-0"><i class="fa fa-user text-primary mr-2"></i>Grupo</small>
+                            </div>
+                            <h5 class="text-decoration-none">Tour Vivencial Isla Amantaní</h5>
+                            <div class="border-top mt-4 pt-4">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <h6 class="m-0"><i class="fa fa-star text-primary mr-2"></i>4.9 <small>(65)</small></h6>
+                                    <h5 class="m-0">S/ 180</h5>
+                                </div>
+                                <button class="btn btn-primary btn-sm mt-3 w-100" onclick="openTourModal('amantani')">Ver Detalles</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 col-sm-12 mb-4">
+                    <div class="package-item bg-white mb-2">
+                        <img class="img-fluid" src="data:image/jpeg;base64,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" alt="Tour Completo">
+                        <div class="p-4">
+                            <div class="d-flex justify-content-between mb-3">
+                                <small class="m-0"><i class="fa fa-map-marker-alt text-primary mr-2"></i>Puno Completo</small>
+                                <small class="m-0"><i class="fa fa-calendar-alt text-primary mr-2"></i>2 días</small>
+                                <small class="m-0"><i class="fa fa-user text-primary mr-2"></i>Privado</small>
+                            </div>
+                            <h5 class="text-decoration-none">Tour Completo Puno: Uros + Taquile + Sillustani</h5>
+                            <div class="border-top mt-4 pt-4">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <h6 class="m-0"><i class="fa fa-star text-primary mr-2"></i>5.0 <small>(45)</small></h6>
+                                    <h5 class="m-0">S/ 150</h5>
+                                </div>
+                                <button class="btn btn-primary btn-sm mt-3 w-100" onclick="openTourModal('puno-completo')">Ver Detalles</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 col-sm-12 mb-4">
+                    <div class="package-item bg-white mb-2">
+                        <img class="img-fluid" src="data:image/jpeg;base64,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" alt="Tour Atardecer">
+                        <div class="p-4">
+                            <div class="d-flex justify-content-between mb-3">
+                                <small class="m-0"><i class="fa fa-map-marker-alt text-primary mr-2"></i>Lago Titicaca</small>
+                                <small class="m-0"><i class="fa fa-calendar-alt text-primary mr-2"></i>1/2 día</small>
+                                <small class="m-0"><i class="fa fa-user text-primary mr-2"></i>Privado</small>
+                            </div>
+                            <h5 class="text-decoration-none">Tour Atardecer en los Uros</h5>
+                            <div class="border-top mt-4 pt-4">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <h6 class="m-0"><i class="fa fa-star text-primary mr-2"></i>4.8 <small>(55)</small></h6>
+                                    <h5 class="m-0">S/ 50</h5>
+                                </div>
+                                <button class="btn btn-primary btn-sm mt-3 w-100" onclick="openTourModal('atardecer-uros')">Ver Detalles</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Packages End -->
+
+
+        <!-- Registration Start -->
+    <div class="container-fluid bg-registration py-5" style="margin: 90px 0;">
+        <div class="container py-5">
+            <div class="row align-items-center">
+                <div class="col-lg-7 col-md-12 mb-5 mb-lg-0">
+                    <div class="mb-4">
+                        <h6 class="text-primary text-uppercase" style="letter-spacing: 5px;">Temporada Alta</h6>
+                        <h1 class="text-white"><span class="text-primary">Reserva Anticipada</span> Asegura Tu Cupo</h1>
+                    </div>
+                    <p class="text-white">Durante temporada alta los tours se agotan rápidamente. Reserva con anticipación y garantiza tu lugar en nuestros tours más populares al Lago Titicaca. ¡No te quedes sin vivir esta experiencia única!</p>
+                    <ul class="list-inline text-white m-0">
+                        <li class="py-2"><i class="fa fa-check text-primary mr-3"></i>Precio garantizado al momento de reserva</li>
+                        <li class="py-2"><i class="fa fa-check text-primary mr-3"></i>Modificación de fecha sin costo</li>
+                        <li class="py-2"><i class="fa fa-check text-primary mr-3"></i>Asesoramiento personalizado previo al tour</li>
+                        <li class="py-2"><i class="fa fa-check text-primary mr-3"></i>Check-in rápido y preferencial</li>
+                    </ul>
+                </div>
+                <div class="col-lg-5 col-md-12">
+                    <div class="card border-0">
+                        <div class="card-header bg-primary text-center p-4">
+                            <h1 class="text-white m-0">Reservar Ahora</h1>
+                        </div>
+                        <div class="card-body rounded-bottom bg-white p-5">
+                            <form>
+                                <div class="form-group">
+                                    <input type="text" class="form-control p-4" placeholder="Nombre completo" required="required" />
+                                </div>
+                                <div class="form-group">
+                                    <input type="email" class="form-control p-4" placeholder="Correo electrónico" required="required" />
+                                </div>
+                                <div class="form-group">
+                                    <input type="text" class="form-control p-4" placeholder="Fecha de viaje estimada" required="required" />
+                                </div>
+                                <div class="form-group">
+                                    <select class="custom-select px-4" style="height: 47px;">
+                                        <option selected>Número de personas</option>
+                                        <option value="1">1 persona</option>
+                                        <option value="2">2 personas</option>
+                                        <option value="3">3-4 personas</option>
+                                        <option value="4">5+ personas</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <button class="btn btn-primary btn-block py-3" type="submit">Asegurar Mi Cupo</button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Registration End -->
+
+
+        <!-- Team Start -->
+    <div class="container-fluid py-5">
+        <div class="container pt-5 pb-3">
+            <div class="text-center mb-3 pb-3">
+                <h6 class="text-primary text-uppercase" style="letter-spacing: 5px;">Equipo</h6>
+                <h1>Conoce a Nuestros Expertos Locales</h1>
+            </div>
+            <div class="row">
+                <div class="col-lg-3 col-lg-4 col-md-6 col-sm-12 col-sm-6 pb-2">
+                    <div class="team-item bg-white mb-4">
+                        <div class="team-img position-relative overflow-hidden">
+                            <img class="img-fluid w-100" src="data:image/jpeg;base64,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" alt="Guía Especialista en Islas Uros">
+                            <div class="team-social">
+                                <a class="btn btn-outline-primary btn-square" href=""><i class="fab fa-whatsapp"></i></a>
+                                <a class="btn btn-outline-primary btn-square" href=""><i class="fab fa-facebook-f"></i></a>
+                            </div>
+                        </div>
+                        <div class="text-center py-4">
+                            <h5 class="text-truncate">Julián Huanca</h5>
+                            <p class="m-0">Especialista en Islas Uros</p>
+                            <small class="text-muted">8 años de experiencia</small>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-lg-4 col-md-6 col-sm-12 col-sm-6 pb-2">
+                    <div class="team-item bg-white mb-4">
+                        <div class="team-img position-relative overflow-hidden">
+                            <img class="img-fluid w-100" src="data:image/jpeg;base64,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" alt="Guía Especialista en Isla Taquile">
+                            <div class="team-social">
+                                <a class="btn btn-outline-primary btn-square" href=""><i class="fab fa-whatsapp"></i></a>
+                                <a class="btn btn-outline-primary btn-square" href=""><i class="fab fa-facebook-f"></i></a>
+                            </div>
+                        </div>
+                        <div class="text-center py-4">
+                            <h5 class="text-truncate">Ana Torres</h5>
+                            <p class="m-0">Especialista en Isla Taquile</p>
+                            <small class="text-muted">Guía local certificada</small>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-lg-4 col-md-6 col-sm-12 col-sm-6 pb-2">
+                    <div class="team-item bg-white mb-4">
+                        <div class="team-img position-relative overflow-hidden">
+                            <img class="img-fluid w-100" src="data:image/jpeg;base64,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" alt="Guía Especialista en Sillustani">
+                            <div class="team-social">
+                                <a class="btn btn-outline-primary btn-square" href=""><i class="fab fa-whatsapp"></i></a>
+                                <a class="btn btn-outline-primary btn-square" href=""><i class="fab fa-facebook-f"></i></a>
+                            </div>
+                        </div>
+                        <div class="text-center py-4">
+                            <h5 class="text-truncate">Roberto Mendoza</h5>
+                            <p class="m-0">Especialista en Sillustani</p>
+                            <small class="text-muted">Arqueólogo profesional</small>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-lg-4 col-md-6 col-sm-12 col-sm-6 pb-2">
+                    <div class="team-item bg-white mb-4">
+                        <div class="team-img position-relative overflow-hidden">
+                            <img class="img-fluid w-100" src="data:image/jpeg;base64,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" alt="Guía General Lago Titicaca">
+                            <div class="team-social">
+                                <a class="btn btn-outline-primary btn-square" href=""><i class="fab fa-whatsapp"></i></a>
+                                <a class="btn btn-outline-primary btn-square" href=""><i class="fab fa-facebook-f"></i></a>
+                            </div>
+                        </div>
+                        <div class="text-center py-4">
+                            <h5 class="text-truncate">Miguel Ángel</h5>
+                            <p class="m-0">Guía General Titicaca</p>
+                            <small class="text-muted">Español, Inglés, Italiano</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Team End -->
+
+
+        <!-- Testimonial Start -->
+    <div class="container-fluid py-5">
+        <div class="container py-5">
+            <div class="text-center mb-3 pb-3">
+                <h6 class="text-primary text-uppercase" style="letter-spacing: 5px;">Experiencias</h6>
+                <h1>Historias de Viajeros Satisfechos</h1>
+            </div>
+            <div class="owl-carousel testimonial-carousel">
+                <div class="text-center pb-4">
+                    <img class="img-fluid mx-auto rounded-circle" src="{% static 'img/testimonial-1.jpg' %}" style="width: 100px; height: 100px;" alt="Testimonio Tour Uros">
+                    <div class="testimonial-text bg-white p-4 mt-n5">
+                        <p class="mt-5">"Caminar sobre las islas de totora fue surreal. Los Uros nos recibieron con los brazos abiertos y los guías explicaron todo con pasión."</p>
+                        <div class="d-flex justify-content-center mb-2">
+                            <i class="fas fa-star text-warning"></i>
+                            <i class="fas fa-star text-warning"></i>
+                            <i class="fas fa-star text-warning"></i>
+                            <i class="fas fa-star text-warning"></i>
+                            <i class="fas fa-star text-warning"></i>
+                        </div>
+                        <h5 class="text-truncate">Andrea Silva</h5>
+                        <span>Tour Islas Uros</span>
+                    </div>
+                </div>
+                <div class="text-center">
+                    <img class="img-fluid mx-auto rounded-circle" src="{% static 'img/testimonial-1.jpg' %}" style="width: 100px; height: 100px;" alt="Testimonio Tour Taquile">
+                    <div class="testimonial-text bg-white p-4 mt-n5">
+                        <p class="mt-5">"Los textiles de Taquile son una obra de arte. Aprendimos sobre su significado y compramos recuerdos auténticos. ¡Inolvidable!"</p>
+                        <div class="d-flex justify-content-center mb-2">
+                            <i class="fas fa-star text-warning"></i>
+                            <i class="fas fa-star text-warning"></i>
+                            <i class="fas fa-star text-warning"></i>
+                            <i class="fas fa-star text-warning"></i>
+                            <i class="fas fa-star text-warning"></i>
+                        </div>
+                        <h5 class="text-truncate">Roberto Paz</h5>
+                        <span>Tour Uros + Taquile</span>
+                    </div>
+                </div>
+                <div class="text-center">
+                    <img class="img-fluid mx-auto rounded-circle" src="{% static 'img/testimonial-1.jpg' %}" style="width: 100px; height: 100px;" alt="Testimonio Tour Sillustani">
+                    <div class="testimonial-text bg-white p-4 mt-n5">
+                        <p class="mt-5">"Sillustani al atardecer es de esas experiencias que te cambian. Las chullpas contra el cielo naranja... ¡simplemente espectacular!"</p>
+                        <div class="d-flex justify-content-center mb-2">
+                            <i class="fas fa-star text-warning"></i>
+                            <i class="fas fa-star text-warning"></i>
+                            <i class="fas fa-star text-warning"></i>
+                            <i class="fas fa-star text-warning"></i>
+                            <i class="fas fa-star text-warning"></i>
+                        </div>
+                        <h5 class="text-truncate">Carmen Ríos</h5>
+                        <span>Tour Sillustani</span>
+                    </div>
+                </div>
+                <div class="text-center">
+                    <img class="img-fluid mx-auto rounded-circle" src="{% static 'img/testimonial-1.jpg' %}" style="width: 100px; height: 100px;" alt="Testimonio Tour Completo">
+                    <div class="testimonial-text bg-white p-4 mt-n5">
+                        <p class="mt-5">"Hicimos el tour completo de 2 días y valió cada sol. Desde la cultura viva hasta la arqueología, KHARIM EXPEDITION lo hace perfecto."</p>
+                        <div class="d-flex justify-content-center mb-2">
+                            <i class="fas fa-star text-warning"></i>
+                            <i class="fas fa-star text-warning"></i>
+                            <i class="fas fa-star text-warning"></i>
+                            <i class="fas fa-star text-warning"></i>
+                            <i class="fas fa-star text-warning"></i>
+                        </div>
+                        <h5 class="text-truncate">Diego Herrera</h5>
+                        <span>Tour Completo Puno</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Testimonial End -->
+
+
+        <!-- Blog Start -->
+    <div class="container-fluid py-5">
+        <div class="container pt-5 pb-3">
+            <div class="text-center mb-3 pb-3">
+                <h6 class="text-primary text-uppercase" style="letter-spacing: 5px;">Blog de Viajes</h6>
+                <h1>Descubre los Secretos del Altiplano</h1>
+            </div>
+            <div class="row pb-3">
+                <!-- Primera fila -->
+                <div class="col-lg-4 col-md-6 col-sm-12 mb-4 pb-2">
+                    <div class="blog-item">
+                        <div class="position-relative">
+                            <img class="img-fluid w-100" src="{% static 'img/package-1.jpg' %}" alt="Mejor época para visitar Puno y el Lago Titicaca">
+                            <div class="blog-date">
+                                <h6 class="font-weight-bold mb-n1">10</h6>
+                                <small class="text-white text-uppercase">Abr</small>
+                            </div>
+                        </div>
+                        <div class="bg-white p-4">
+                            <div class="d-flex mb-2">
+                                <a class="text-primary text-uppercase text-decoration-none" href="">KHARIM EXPEDITION</a>
+                                <span class="text-primary px-2">|</span>
+                                <a class="text-primary text-uppercase text-decoration-none" href="">Planificación</a>
+                            </div>
+                            <a class="h5 m-0 text-decoration-none" href="javascript:void(0)" onclick="openBlogModal('mejor-epoca')">¿Cuándo es la mejor época para visitar el Lago Titicaca?</a>
+                            <a class="blog-read-more" href="javascript:void(0)" onclick="openBlogModal('mejor-epoca')">Leer Más →</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 col-sm-12 mb-4 pb-2">
+                    <div class="blog-item">
+                        <div class="position-relative">
+                            <img class="img-fluid w-100" src="{% static 'img/package-2.jpg' %}" alt="Gastronomía típica de Puno">
+                            <div class="blog-date">
+                                <h6 class="font-weight-bold mb-n1">28</h6>
+                                <small class="text-white text-uppercase">Mar</small>
+                            </div>
+                        </div>
+                        <div class="bg-white p-4">
+                            <div class="d-flex mb-2">
+                                <a class="text-primary text-uppercase text-decoration-none" href="">KHARIM EXPEDITION</a>
+                                <span class="text-primary px-2">|</span>
+                                <a class="text-primary text-uppercase text-decoration-none" href="">Gastronomía</a>
+                            </div>
+                            <a class="h5 m-0 text-decoration-none" href="javascript:void(0)" onclick="openBlogModal('gastronomia')">Los sabores del altiplano: Guía gastronómica de Puno</a>
+                            <a class="blog-read-more" href="javascript:void(0)" onclick="openBlogModal('gastronomia')">Leer Más →</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 col-sm-12 mb-4 pb-2">
+                    <div class="blog-item">
+                        <div class="position-relative">
+                            <img class="img-fluid w-100" src="{% static 'img/package-3.jpg' %}" alt="Consejos para fotografiar el Lago Titicaca">
+                            <div class="blog-date">
+                                <h6 class="font-weight-bold mb-n1">15</h6>
+                                <small class="text-white text-uppercase">Mar</small>
+                            </div>
+                        </div>
+                        <div class="bg-white p-4">
+                            <div class="d-flex mb-2">
+                                <a class="text-primary text-uppercase text-decoration-none" href="">KHARIM EXPEDITION</a>
+                                <span class="text-primary px-2">|</span>
+                                <a class="text-primary text-uppercase text-decoration-none" href="">Fotografía</a>
+                            </div>
+                            <a class="h5 m-0 text-decoration-none" href="javascript:void(0)" onclick="openBlogModal('fotografia')">Cómo capturar las mejores fotos del Lago Titicaca</a>
+                            <a class="blog-read-more" href="javascript:void(0)" onclick="openBlogModal('fotografia')">Leer Más →</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Segunda fila -->
+                <div class="col-lg-4 col-md-6 col-sm-12 mb-4 pb-2">
+                    <div class="blog-item">
+                        <div class="position-relative">
+                            <img class="img-fluid w-100" src="{% static 'img/package-4.jpg' %}" alt="Historia de las Chullpas de Sillustani">
+                            <div class="blog-date">
+                                <h6 class="font-weight-bold mb-n1">05</h6>
+                                <small class="text-white text-uppercase">Mar</small>
+                            </div>
+                        </div>
+                        <div class="bg-white p-4">
+                            <div class="d-flex mb-2">
+                                <a class="text-primary text-uppercase text-decoration-none" href="">KHARIM EXPEDITION</a>
+                                <span class="text-primary px-2">|</span>
+                                <a class="text-primary text-uppercase text-decoration-none" href="">Historia</a>
+                            </div>
+                            <a class="h5 m-0 text-decoration-none" href="javascript:void(0)" onclick="openBlogModal('chullpas')">El misterio de las Chullpas de Sillustani</a>
+                            <a class="blog-read-more" href="javascript:void(0)" onclick="openBlogModal('chullpas')">Leer Más →</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 col-sm-12 mb-4 pb-2">
+                    <div class="blog-item">
+                        <div class="position-relative">
+                            <img class="img-fluid w-100" src="{% static 'img/package-5.jpg' %}" alt="Cómo planificar el presupuesto para viajar a Puno">
+                            <div class="blog-date">
+                                <h6 class="font-weight-bold mb-n1">22</h6>
+                                <small class="text-white text-uppercase">Feb</small>
+                            </div>
+                        </div>
+                        <div class="bg-white p-4">
+                            <div class="d-flex mb-2">
+                                <a class="text-primary text-uppercase text-decoration-none" href="">KHARIM EXPEDITION</a>
+                                <span class="text-primary px-2">|</span>
+                                <a class="text-primary text-uppercase text-decoration-none" href="">Presupuesto</a>
+                            </div>
+                            <a class="h5 m-0 text-decoration-none" href="javascript:void(0)" onclick="openBlogModal('presupuesto')">Viajar a Puno con presupuesto: Guía completa de costos</a>
+                            <a class="blog-read-more" href="javascript:void(0)" onclick="openBlogModal('presupuesto')">Leer Más →</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 col-sm-12 mb-4 pb-2">
+                    <div class="blog-item">
+                        <div class="position-relative">
+                            <img class="img-fluid w-100" src="{% static 'img/package-6.jpg' %}" alt="Festividades y celebraciones en Puno">
+                            <div class="blog-date">
+                                <h6 class="font-weight-bold mb-n1">12</h6>
+                                <small class="text-white text-uppercase">Feb</small>
+                            </div>
+                        </div>
+                        <div class="bg-white p-4">
+                            <div class="d-flex mb-2">
+                                <a class="text-primary text-uppercase text-decoration-none" href="">KHARIM EXPEDITION</a>
+                                <span class="text-primary px-2">|</span>
+                                <a class="text-primary text-uppercase text-decoration-none" href="">Cultura</a>
+                            </div>
+                            <a class="h5 m-0 text-decoration-none" href="javascript:void(0)" onclick="openBlogModal('festividades')">Festividades de Puno: Calendario de celebraciones únicas</a>
+                            <a class="blog-read-more" href="javascript:void(0)" onclick="openBlogModal('festividades')">Leer Más →</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Blog End -->
+
+    <!-- Modal Tour Details (COPIADO DE salidas_diarias.html) -->
+    <div class="modal fade" id="tourModal" tabindex="-1" role="dialog" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header border-0 p-0 position-relative">
+                    <img id="modalTourImage" src="" alt="Tour" class="w-100" style="height: 250px; object-fit: cover;">
+                    <button type="button" class="close position-absolute" style="top: 15px; right: 20px; font-size: 2rem; color: white; text-shadow: 0 0 10px rgba(0,0,0,0.8); opacity: 1; z-index: 10;" data-dismiss="modal">
+                        <span>&times;</span>
+                    </button>
+                    <div class="position-absolute w-100 p-4" style="bottom: 0; background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);">
+                        <h3 id="modalTourTitle" class="text-white mb-0"></h3>
+                    </div>
+                </div>
+                <div class="modal-body p-4">
+                    <div class="row mb-4">
+                        <div class="col-lg-4 col-md-6 col-sm-12 mb-3">
+                            <div class="info-box p-3 bg-light rounded">
+                                <i class="fa fa-users text-primary mb-2" style="font-size: 24px;"></i>
+                                <p class="mb-1 small text-muted">{% translate "Tipo de Servicio" %}</p>
+                                <p class="mb-0 font-weight-bold">{% translate "Servicio Compartido" %}</p>
+                            </div>
+                        </div>
+                        <div class="col-lg-4 col-md-6 col-sm-12 mb-3">
+                            <div class="info-box p-3 bg-light rounded">
+                                <i class="fa fa-clock text-primary mb-2" style="font-size: 24px;"></i>
+                                <p class="mb-1 small text-muted">{% translate "Duracion" %}</p>
+                                <p id="modalDuration" class="mb-0 font-weight-bold"></p>
+                            </div>
+                        </div>
+                        <div class="col-lg-4 col-md-6 col-sm-12 mb-3">
+                            <div class="info-box p-3 bg-light rounded">
+                                <i class="fa fa-map-marker text-primary mb-2" style="font-size: 24px;"></i>
+                                <p class="mb-1 small text-muted">{% translate "Destino" %}</p>
+                                <p class="mb-0 font-weight-bold">{% translate "Puno - Titicaca" %}</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="mb-4">
+                        <h5 class="font-weight-bold mb-3">{% translate "Descripcion" %}</h5>
+                        <p id="modalDescription" class="text-muted"></p>
+                    </div>
+                    <ul class="nav nav-tabs mb-3">
+                        <li class="nav-item">
+                            <a class="nav-link active" data-toggle="tab" href="#itinerary"><i class="fa fa-list-ul mr-2"></i>{% translate "Itinerario" %}</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" data-toggle="tab" href="#includes"><i class="fa fa-check-circle mr-2"></i>{% translate "Incluye" %}</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" data-toggle="tab" href="#photos"><i class="fa fa-camera mr-2"></i>{% translate "Fotos" %}</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" id="quotationTab" data-toggle="tab" href="#quotation"><i class="fa fa-edit mr-2"></i>{% translate "Cotizar" %}</a>
+                        </li>
+                    </ul>
+                    <div class="tab-content">
+                        <div class="tab-pane fade show active" id="itinerary">
+                            <div id="modalItinerary"></div>
+                        </div>
+                        <div class="tab-pane fade" id="includes">
+                            <ul id="modalIncludes" class="list-unstyled"></ul>
+                        </div>
+                        <div class="tab-pane fade" id="photos">
+                            <div id="modalPhotos" class="row"></div>
+                        </div>
+                        <div class="tab-pane fade" id="quotation">
+                            <form id="quotationForm">
+                                <div class="alert alert-info">
+                                    <i class="fa fa-info-circle mr-2"></i>
+                                    <strong>{% translate "Solicita tu cotizacion:" %}</strong> {% translate "Completa el formulario y te enviaremos una cotizacion personalizada por WhatsApp o email." %}
+                                </div>
+                                <div class="row">
+                                    <div class="col-md-6 mb-3">
+                                        <label class="font-weight-bold"><i class="fa fa-user mr-1"></i> {% translate "Nombre Completo" %} *</label>
+                                        <input type="text" class="form-control" id="quoteName" placeholder="{% translate 'Ingresa tu nombre' %}" required>
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <label class="font-weight-bold"><i class="fa fa-envelope mr-1"></i> Email *</label>
+                                        <input type="email" class="form-control" id="quoteEmail" placeholder="{% translate 'ejemplo@correo.com' %}" required>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-md-6 mb-3">
+                                        <label class="font-weight-bold"><i class="fab fa-whatsapp mr-1"></i> WhatsApp *</label>
+                                        <input type="tel" class="form-control" id="quotePhone" required>
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <label class="font-weight-bold"><i class="fa fa-users mr-1"></i> {% translate "Numero de Personas" %} *</label>
+                                        <input type="number" class="form-control" id="quotePersons" min="1" max="20" value="2" required>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-md-6 mb-3">
+                                        <label class="font-weight-bold"><i class="fa fa-calendar mr-1"></i> {% translate "Fecha Preferida" %} *</label>
+                                        <input type="date" class="form-control" id="quoteDate" required>
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <label class="font-weight-bold"><i class="fa fa-clock mr-1"></i> {% translate "Horario Preferido" %}</label>
+                                        <select class="form-control" id="quoteTime">
+                                            <option value="manana">{% translate "Manana (07:00 - 12:00)" %}</option>
+                                            <option value="tarde">{% translate "Tarde (12:00 - 17:00)" %}</option>
+                                            <option value="flexible">{% translate "Flexible" %}</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="font-weight-bold"><i class="fa fa-comment mr-1"></i> {% translate "Comentarios o Requerimientos Especiales" %}</label>
+                                    <textarea class="form-control" id="quoteComments" rows="3" placeholder="{% translate 'Ej: Necesitamos guia en ingles, tenemos ninos pequenos, etc.' %}"></textarea>
+                                </div>
+                                <div class="border-top pt-3 mt-3">
+                                    <div class="row align-items-center">
+                                        <div class="col-md-6 mb-3 mb-md-0">
+                                            <p class="mb-1 text-muted small">{% translate "Precio por persona" %}</p>
+                                            <h4 id="quotePriceDisplay" class="mb-0 text-success font-weight-bold">S/ 40</h4>
+                                            <p class="mb-0 text-muted small">{% translate "Total estimado:" %} <span id="quoteTotalPrice" class="font-weight-bold text-dark">S/ 80</span></p>
+                                        </div>
+                                        <div class="col-md-6 text-md-right">
+                                            <button type="submit" class="btn btn-success btn-lg btn-block">
+                                                <i class="fab fa-whatsapp mr-2"></i> {% translate "Solicitar Cotizacion" %}
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="mt-3">
+                                    <small class="text-muted">
+                                        <i class="fa fa-shield-alt mr-1"></i>
+                                        {% translate "Tus datos estan seguros. Te contactaremos en menos de 24 horas." %}
+                                    </small>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                    <div class="mt-4 pt-3 border-top">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <div>
+                                <p class="mb-1 text-muted">{% translate "Precio por persona" %}</p>
+                                <h3 id="modalPrice" class="mb-0 text-success font-weight-bold"></h3>
+                            </div>
+                            <button type="button" class="btn btn-primary btn-lg px-5" onclick="openQuotationTab()">
+                                <i class="fa fa-edit mr-2"></i> {% translate "Cotizar Ahora" %}
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Blog Details -->
+    <div class="modal fade" id="blogModal" tabindex="-1" role="dialog" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header border-0 p-0 position-relative">
+                    <img id="blogModalImage" src="" alt="Blog" class="w-100" style="height: 300px; object-fit: cover;">
+                    <button type="button" class="close position-absolute" style="top: 15px; right: 20px; font-size: 2rem; color: white; text-shadow: 0 0 10px rgba(0,0,0,0.8); opacity: 1; z-index: 10;" data-dismiss="modal">
+                        <span>&times;</span>
+                    </button>
+                    <div class="position-absolute w-100 p-4" style="bottom: 0; background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);">
+                        <h3 id="blogModalTitle" class="text-white mb-0"></h3>
+                    </div>
+                </div>
+                <div class="modal-body p-4">
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            <div class="d-flex">
+                                <span class="badge badge-primary py-2 px-3" id="blogModalCategory"></span>
+                            </div>
+                        </div>
+                        <div class="col-md-6 text-md-right">
+                            <span class="text-muted" id="blogModalDate"></span>
+                        </div>
+                    </div>
+                    <hr>
+                    <div class="mb-4">
+                        <div id="blogModalContent" class="text-justify"></div>
+                    </div>
+                    <hr>
+                    <div class="d-flex justify-content-between align-items-center mt-4">
+                        <a href="{% url 'contact:contact' %}" class="btn btn-primary px-4">
+                            Contáctanos para más información <i class="fa fa-arrow-right ml-2"></i>
+                        </a>
+                        <button type="button" class="btn btn-outline-secondary" data-dismiss="modal">Cerrar</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+{% endblock %}
+
+{% block extra_js %}
+<!-- International Telephone Input JS -->
+<script src="https://cdn.jsdelivr.net/npm/intl-tel-input@19.5.6/build/js/intlTelInput.min.js"></script>
+<script>
+const toursData = {
+    'uros': {
+        title: 'Islas Flotantes de los Uros',
+        price: 'S/ 40',
+        duration: 'Medio Día',
+        description: 'Visita las famosas islas artificiales de totora.',
+        image: 'https://images.unsplash.com/photo-1589802829985-817e51171b92?auto=format&fit=crop&w=800&q=80',
+        itinerary: [
+            { time: 'Salida', activity: 'Transfer hotel-puerto' },
+            { time: '30 min', activity: 'Navegación hacia Islas Uros' },
+            { time: '2 horas', activity: 'Visita e interacción' },
+            { time: 'Retorno', activity: 'Regreso a hotel' }
+        ],
+        includes: ['Transfer Hotel-Puerto-Hotel', 'Lancha motor', 'Ticket ingreso', 'Guía profesional'],
+        photos: [
+            'https://images.unsplash.com/photo-1589802829985-817e51171b92?auto=format&fit=crop&w=400&q=80',
+            'https://images.unsplash.com/photo-1464037866556-6812c9d1c72e?auto=format&fit=crop&w=400&q=80',
+            'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?auto=format&fit=crop&w=400&q=80'
+        ]
+    },
+    'taquile': {
+        title: 'Uros + Taquile Full Day',
+        price: 'S/ 110',
+        duration: 'Día Completo',
+        description: 'Tour completo a Uros y Taquile con almuerzo.',
+        image: 'https://images.unsplash.com/photo-1526392060635-9d6019884377?auto=format&fit=crop&w=800&q=80',
+        itinerary: [
+            { time: '07:00', activity: 'Salida hacia Uros' },
+            { time: '10:00', activity: 'Navegación a Taquile' },
+            { time: '12:00', activity: 'Almuerzo incluido' },
+            { time: '16:00', activity: 'Retorno a Puno' }
+        ],
+        includes: ['Transfer', 'Lancha veloz', 'Guía', 'Almuerzo típico'],
+        photos: [
+            'https://images.unsplash.com/photo-1526392060635-9d6019884377?auto=format&fit=crop&w=400&q=80',
+            'https://images.unsplash.com/photo-1464037866556-6812c9d1c72e?auto=format&fit=crop&w=400&q=80'
+        ]
+    },
+    'amantani': {
+        title: 'Uros + Taquile + Amantaní 2D/1N',
+        price: 'S/ 180',
+        duration: '2 Días / 1 Noche',
+        description: 'Turismo vivencial con hospedaje familiar.',
+        image: 'https://images.unsplash.com/photo-1501594907352-04cda38ebc29?auto=format&fit=crop&w=800&q=80',
+        itinerary: [
+            { time: 'Día 1 - 07:00', activity: 'Salida hacia Amantaní' },
+            { time: 'Día 1 - 12:00', activity: 'Almuerzo familiar' },
+            { time: 'Día 2 - 09:00', activity: 'Visita Taquile' },
+            { time: 'Día 2 - 15:00', activity: 'Retorno' }
+        ],
+        includes: ['Transporte', 'Guía', 'Hospedaje', 'Todas las comidas'],
+        photos: [
+            'https://images.unsplash.com/photo-1501594907352-04cda38ebc29?auto=format&fit=crop&w=400&q=80',
+            'https://images.unsplash.com/photo-1464037866556-6812c9d1c72e?auto=format&fit=crop&w=400&q=80'
+        ]
+    },
+    'city-puno': {
+        title: 'City Tour Puno',
+        price: 'S/ 30',
+        duration: '3 Horas',
+        description: 'Recorre los principales atractivos de Puno con guía profesional.',
+        image: 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wCEAAkGBxETEhUTExMWFhUXFxoXFxgXGBgYFxcXFxoXHhUYGhgZHSggGB0lGxkYITEhJSkrLi4uFyAzODMsNygtLisBCgoKDg0OGxAQGy0mICIvLS0tLy0tLS8tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLf/AABEIAKgBLAMBIgACEQEDEQH/xAAbAAABBQEBAAAAAAAAAAAAAAAEAgMFBgcBAP/EAEQQAAIBAwMBBgQCCAQDBwUAAAECEQADIQQSMUEFBhMiUWEycYGRodEHFCNCUrHB8BUzYuGSovEWJENTcoLCF6Ky0vL/xAAZAQADAQEBAAAAAAAAAAAAAAAAAQIDBAX/xAAuEQACAgEDAgUDAwUBAAAAAAAAAQIRAxIhMRNBBCIyUWFxofCBkbEUM8HR4UL/2gAMAwEAAhEDEQA/ANQa2RXQ1SGptLUddEVQju+lB6FL1xbtABbGm2WkC5Sw9ACRS0NcNeWmA5Xq5XtwpAcY0g3K5ceh3agB03KSblMF6SXoAI8SveJQ26ubqBhPiUoPQgalbqACC1d20yKdFAChbpa2q8jUWi4oEItrRCUhRT9pKAFgV0Gn1tUh0pAI3Ui6Aa4zU3vpgMOlDspotmpG6mAOtuiEWkl6SblABIIpW+g/FrxvUgCy9I3UMblLtKTTEELbmil0Yrli0RzRE0hg+tB9Ki7pNWBlmgNVpPSkMhHFNxUg+npo2aYAyk08tOCxShboAbilBTSxbpxVigBrwzSGQ0VvrhegAFkNNlKNcTTFwEAmJgE0ADFKQFOaWuqWXBIGzbImWG4SJHTr9qjezbSpeuOTi5kZ4hmPHyI+1S5pFqDYcVrkU7p7gfbBXzM6iG52TxIE8f8AWjRoDTsl7EbFKFSY0Fc/UaYiPWiEQ0Wuipy7ttIXYqAP4iFH3NAxuzp/Wn7qEAHpQHbfatkLeskndG0QCIBUGSTg89Jpnu92nZ2LYkgqCFLfvZJHHWKjqK6K6cqsk7Ro+0wobsy6twYIPlVsT+8D0ORx1oo2o4qrIqggGo76YAY0CqeHT1B+VCr0nfgCGzX/RhM7qpxXS+pxdLbOIKtUADvSVzCUSCEFZeq4nwHVVHV/pA1ASYGGH/AHfgVGzpENVaLQPnafWYh0Dqbmm0xM0OEP3NeT9pY+xNQXaXV/FMr1H6F/4Hnx0mBT/dtVEj7dKSbvFrBOq44P0nnxXJbmZqSt02Xd1WfRfof8AxHp8WiP8fxH9ah0Wj0r/cFQNPWxzcLe3/F/MvP4HnrfZy3tF/xXdWzK+T7DGHg88Vm9S6UjCvzNNM5O+LkdMEHgD1G9fJhV3D38fqVh9iY9w6EFBrm8z5rVa+kUQw3nEkCMjHByuCMRyWbqLjHfCCJHmOdvBpqnk7F6ixc1FhwQAFP3yUMRuI3gfL8K6mpJdWJlp17dCiNLfFGK2RnrqUXaWrJG2J5G4LZJH81U+3xCLxYQD/hWVmtGQNMj7hl8hWpP+Af/Rms30IWgvGYwfKCPfFRFBXqDVQflkm0SV+OvqZ/EX7WfJG3jnw2gQ0tKczLmCT06cVZdabOsT2yxZO6yfJ5xzXPHrHHU71gCAr/EOaYN4G6GgzPxjqFI2vCx2w2tMKXmzMgaZo9Pz85vBJvL8h2U01E3dWjbqf0/ctU1n/ANIGo0V2x3fVOaXEhYk0xyKSZGfhZvI/cqb08VVzXGpSudHJp03dU32F5/VVbXJZHI/mWj08Ht+Joh7+qzfzJVqJpfALTX/AB2G6f8A6cI5vvkj0oCh/RpeFz4j3IG/UrEXo9oCrNFz0EEGi3+hWF+L09Kd1FOL3sUUnU2kBvCXVxu3KQGXo3/M/MRW7N7S6HFMdqNYo+LYvYQQ7o+KWpd5eXxKi0N0WA+7xXsOW4r0dFMnfMnN0eZM/vL0e1mJ+lNDz5L+zTn+JfL1AWhV8pq6YKx6s1BscJiGzpyfiCdVIIHxMNMj7ygdJaWwbNb5+XqRsKqP7s1VcVgGmBY9PXLHdgTddCfxgOHBf8p8dSGKAoJWYaR+w+rQdqtP+7qhHQDhFWZBDcQx2yPST5VQ0DzRoZ2pDkFzCg9kq0qqYjH6fVcTYr0+1dH6BNfjEbV0p5zJ7VrJ60pzpBzSXr5oAqKBzySf6V4ChkV6PamH1HaIMWFa9hXKr8pGfOW1rJZK4bVXjTMdAa0w6XjjRdF/X1GYDLF5+UjfWVfPUXjbpdp50jSWkQp7UFy0T5S7z/AHr1ZrpKsx0/aujC9PVCXF3MvRfLgD8aRPT/6aS1Ug+5psdOz1f82ZjVVJXVL8xC9uOAD8VjFZGb9VVo7eO0N3KU7h5zGz1RZAJAPb/8KmuD1jT3VZBkUl8g6tV1eMmb8jnCh3zJzpGkN5ld7N45zQc7Pz/L8wXU7A2A5yU3Wl5GXlzf9aVhRf9aA/P8w/W0mZF7X+HjQMhXGbVBpXPfqVeXpOIxTwJpmjKzUdWdh3nrW8T/AEgJKsx3fH/AHqPT7+yqVoAAjPxQegqWKaK36UTNRofCeQT2U1VHEfXpRWELvJLGbwvBAHIPOvXVCKfGc+bnXnuOqsH/zVQGvC/PrCMhKFdTqScxGzd+BqP80rGMc4qlGDyOv/ADRU5iLj+QH8lkdL2CuNy8rC/g1F6L9Af/VZQqXVS7LUSvyI1vXHj9JjC68OVvxRbO0V25oXi1I+f0VaR1uO5/hTr+H5VNx6zb2u/Oi70fYrzPZvdQlhVJGSRJPpuPtXRVAYuaL4lXQfuXFOzJvEyuzKVMUxTsSZAAHqCaL8C5f0Pp8aj4mYKRQKa0C6aX2YfrsP4RZb5/ACWVFKLf5jfVsLSG4aW5r2tJQ6Cqo3J4oJu0dA+bm/pXrYGl0lIfjLQkdEn8j29y90S9wSBPB9T8AFnLNlJL+wdLkJt5zEW8M8qXvPkHlLR5zOBmjd1ukkfuiP3Uk3YfvC2i8cE5H0/s/wAKsohRyLg/+HlEwmv8AcSk6e1DKf/HGo3sH6BxVrcdl94GzBuBcHqRGalGKHavcx2jF2nJABoKYRsZFGDKj3czvXxD+GvqKcS7bE7D6BtzRLFQdoHHBnHnf1/sNMpXL/TrqFz/e7llw7h+CwSBB+BqVCzOqRWMqzOOvB6Y+/FJ8bRi+fY9tCMy9YNhAzRslvwCWZDLyrRlYD4c/f8AVV/gGvN5y6Fvj2RZM38s3HvPXNXBtGo+0bQKQ1UlLBkWsoaW0XqzfzuePrk0MIpQ+8j1eY0tD7QFZzMhJWJ/mGdv3TaM0oI+mYC7fz/pf1rn2+WtCQfIiLDuEpj/evXcnfRPc7THqeQlr3d9eFJDKPBzOkVR3Dv0nfxTxyYPP0o9r1+MhVvfwT84L6+VcTVl3Y3LxN5s+PVsXxieMfvUKp1xYHU2k3jSa0I71K9EpMw9ydPIFb7VLzKJo1FJfk+Y/UMlxgbN/wAuFJY+vGiZ2r0OyHmJ/AQQ8j+KfD7VslLRZSKFtVyAP6AV7x1RCiNxP/rXhXp1oZ+V7A+ZnDVNXj0+FFtAeWupsLEgD5L9+cUf7oZWdqxc6Tc4zn4dV9Qf8AFenGXaJ8pBLWt1NvtZo1I/zM/qR1o/kFEeZqGquAP7pzLYM+Y/E0C9Rqj/AM0KqEX5wq9iXDIW4HxNSIb/AEYY5xhQZiNVMr9QX3f/AKfPzJxqK4+q3XzQH3AzLYMzrz+WVc6R3j/UfT+VPVvyO1P5oNF/lHxIqA16f00kx9PpRhJ8xHb98b8yKCvDN0L3J/AjVLzFaLVx+YUDz5//lRXrVJb+tAQe4/8xXEVrC1RbGZM9Xdq0n1NSGv0R9N+k1opxnHn7YMVKj2tpKH1jJzz+gXMfrUL6n+GfF9uQ0fgyZgNxgYHJOftVhGDOV6s+NQAv2ijLnKVe0hVo/hBvq+wPSCTRYOlsf1a61xvfzXplDjPwYQQegmzYtvHBo1ejvVGcaPAyI92iPeRVZtQRl5l1Dz5h01S6gzSF25wuNVSs6rvq3DlnmxDHfjuOhXqnBp5dIvMddqKJQ1vV/sxZrzrRWo35jU0bePXuZGAI8Mz/EXV5pLaH2iAOo/lzRoFSB1z3+PkR1FduHJg8vFvtEVAu05i/+dN04D/DQZFiPy/Dk2GPlqfzBphdbIB5Ct1wOgv/ql4Nqd+eH9b1KHX0Qa3NUOpvVGZQX+QnH0lJEe2v+VNxSyp25H6z/wBOpF/KH4Vqy3nM7+FQYjlS9uJ1rwWEg5S0AGGVb+Zv4fhXswZvDZqxU4hJ05hHfXqj//AGV1fwEIZSdVf/AO2HzP/ysZ+9eVRMQiYXzKn+TA+F9ytWlOCjZLScfm3Lz0LDlvQV4P7t5YqOiV0HH5jUjqH+4l0lttPrI/uWibiNmhh2uXTm6Br35VJYaaBrpFYiOcpBjvuiYhVsIb+YfCyVSk47M83f8A6k2MxJ8pWxpf+7mJKRiPo/wCqZz5i/bfrGrpSjvvJ28v4+5eNxIBPX8K9RlhbI1Zf8U5/wDx+1eVTLCrW+YRMxBwfnm3pv41U25v8ALQU8x/wAKVqz9sxhAH58s9xUuozbpZ6OEBPEKEsqVj5lMQnDlNE2YtNxP7Uat+BbSEHsT91b0E6GKRKDpwOl35R61K8zSc+cz6nI9+KXSFKHaKgbDy3C3eEXVzfpG+8Nx9DcPypuGaR9Bv2aWy9vRF05w3oF0UrcA4Oy4WfNS1mHw01N42bLdlPDcLZJ3yRUx3v8xsWjWL42k1V7JpW0y7T31TBHbQzDN9gLN4MkFrZP3g6OoR3hLQF7l4NM2wk5/Ai0RDqGZf8AcsfA8b10HvVa/S91e9kGZoOy6ZNnAu1i7gTy7C4d2PwzI3yPJJ6e1W2nQEzKN3LnT1o/8AqGfv99cBoC2PzO1pEdnVITudFZ1r65Eq5i1oRnA2jCLu0u0Uq6OzxJRdOPaDSj/R2A8xP3QlXL+GvGJvHp/wCWd8RYZWvcTSNW1vA9xnWuq4tVZrBx5oQTLcEj2nCmzqJt6gTNiZq2gI5l4jcqzbVtN6xRv+pJ4z1IKSdfOkGbdvDuAK7Zv1vWfvKqe+kRZdVbyy5Av4blP0NjqIRqegYy5huCKLvJC4RqN3bXpX8EG6RzG35+PFLvmTzs3/AMxd9C/d1xSqXLQcQzqhMZlVDe2xmYwpx9+lZg7Uo2PzIZ1f0eBBnqZ23f4Cp3lbF02hEoOqqiG9gAZh1vFYTY08S8+w7phlQXtN2j75i1i13d0/DpZbKlhW0RrV7P1XG1E9lmYZQq/SAkCd22T2K7D82XDqj7mlJ5xGzJzxHzk1e9X+8unJ3Z3jPHXU9fI/wBOlJGo/c1x9lz6pj5vr3UYnyFrIycSaYI9y2oeZsHKd02pNLv9O6XDvTDz7oBlVFqoLfDl+ySx0Z8mL8ktZGbM6qfR/cT1Y6T3QJGZM/uV7X++O/aWX1N3mK5LJGE1PJX5VKvZLvQ3eaH0QI+89hCEb9eBHZvVFsGwXlZZvzpGfDVzh+iIwqVqZkiC38SGiC1pYyNQdqLJ3eIBkVWL9T3lJj/cRJLpU4nfb4hVfU3SJ8yFOLwXSzfJQF/EqoNlF+fSAk5xXdJt8TK/YIxUBxGscZirfvnL6/D80FepFZ7vwQU2wNX/cww3fCxGM/vLz+pN2zZYK1EuCyZOQnLAJ2MpxZcmOjnB4iJBvscA5iEzaXQmgdE2s+J3G1xkMXP3/c1eR/Ow+j9Ff6Y9Zb8SZfKaVj8X/jFb/rU/3L/vL+8xbMfczr7gu6hx4jQnzSH2/nTb5y/u4XBhq1G19fTwXM0p+kd5CPLA3tZgAvHj2j5FLJkgLWjd7CfqKvjXBZW/8y8G0W7Sxf4s1i7bAJ+Xn8Ar1SMSQ/b4vYEKFNDzZo/PzFz0T/C9Yd3iGa3etJE6KzQp1W2BXSy6pZMUHEFp1Q42wWuP8AHNGKgN+cj4Zf3Vvvjc7Z8RozBzrJZa2pf/UXvU+jB/GkktN+MkccvOx/j+9RRrKkwTdMRvNbXQd8i1j4zV00Pxhm/cIoKvXPxw1V4VG8tVx/WG9yy6A/vLX7S8tGHjVlU+Xwz8yHs/Sj+sfDvZZYR0oqiD7N+eCbVyaRhqVJ/lj4bRbvm1+Bl/RN85y5b4eGH2uVv6vR6q1Gx5t3XN5l4vkq//RKVjKuT7EeFJDSLDPHdN5V3tVvIuH9GuWfjQP/FyDG4rlHPkfAyPo/uKP3fvH+KAYw+6Fa1dqJWr8AhuGCFYr+gHvbFvU3mW+Z9Y3bXvTvqDo/1K5KY2/d3Y1n/lW8p/lR/2Y+9dX9T8wFn/AOfMVltJ51B38RFzpHvXFn9h0fqVlU+D3BKcL/3V3cVl8PQrfXe5SX8ZaIJkCpA3Q4S+RGUfZP3+tI/+/z+8zKQnr3j4l8w3d7/AD8vT1pp+Rd8Pmy2I8dh36+4r1erK6eFgbRaPSL3+lJzr/pE/wCqKl5jzqQcvLXd9+KSb5fXPvRa+iV/vXRVQFYL5/Op/yQrSfRzl65+cVEqTb8S41pB++oj5r0K98F+8IYA7WY4zJwLzHPRSfQR5+nNVxL8bv5s6tJ/u3K5u6qN9dNY+zVvg6D6hJz84qu/Q6xaU5fP2jPfJgaWktjkP5V5ewR7fxM5c/H5jYqTuJ+tL/Jz44MZX11gZqXKjf7x+GYNfMHEcfrj95B+xvAhGMfJU+jeFKBscH9fM9f5hv1M0tqfjPIj5Tqntr3K3ynT6+HzlYvSJh92d4Z5XW7y/AkHeqJGNwECAeMvjsj0zqCXSLmyTyWmxapn1L6nq6+HXmj3vn7V+5k9J5gOiAEeTxlPvY3pnSfPM6WPfXMD9Xhq+p1TQaC1kf2RXl4/vH9gfXVqPvHlNYCkLozKZ+pGQjqAQJ5/lXjh7fpUSS3N/EQGZRv/Db4efh/fFMPeB+0Y3uKT1KqTGPn7+9M+Pj+EYtqbG8ym2KiO8+yJz8aJ5VXlqx6FzyqW4hPMgJzVb0YAd95vwp3d9q7f7JN4W/Qy/FO8iYv/z6DYk/zNJXqAJ0ydlmZX+qcXg8fH8Zno/0L8PGYP+Fcb0b4IU3d4CdHT+k+VjzcmMXxgTrD6+H+A3g1pVxc/GJ5VL2+FP0pnhNmWY8d3gIV5VrKw6fgWZHy+Hzjexe4lw0aQvNHqXvHfr5l12OEqJHb5YXDfeFdvZvpYZx8iRb2I5+DUWy1xf32c7RJvGIWWZA/FiM+EHvVfEUgslzEdYnMEjzyT0n8b/eO4h/OWI/7YH6VE5+XzpXqKzV69uZBfyj9OG8v4NdDTr5H+ssfyq2H68qwwOJMnGu7lh60o9UPJ5C+jMq62L6h1+n8AhBl0yy1Y8YWuBLCfpIxW1pf/wBXgb8TGFvLOr3dWxvfP+Qf6s6SYVy+0G/FHX0Pb0c8jDdsVhvbtEcfSPyXmPPnhsb/0lQT03n7Tb4i5YiuXj7xyoA9ixVSB/TrN8+c8vSvUV7KHON+sIz1TpfLvYxhC+rjLx0+TJrXHkk9ZO5Y8qPVLAT81v+ApXqQ7W7yRBhvBMHLSp1LPFb0MIW/JxepvqVzgagP5chz6/y5TzrzMgqqr98N6P0xZLLO3bKSMfjUL1gCt/TP2xZLKKxZmKVXXl3cPGvaknjrNYpSx7vlYv3jZ7v7Uz6I/2pL0fhYQ/uQ00hR9ZIH7v6uSNPyXnb/Qnvo7vxPrVlzr0dYuA4++5a+L1X2Zzs/SIX8JG7IqXq9lZMkJXmuV9Zy/O27+2lz+OsXXVCeVx/gvWI+5i7xF22Hp/G1+2bq1rwL+pMfaXR7j8eRZEePf6dOqqYq3h8AQ0g4yv3YvKKSNMxOd0rVOWWQy66C51Ox2zWHnltEH3cRWZXjfDxvnVv8AC9lsKgLa0Q6dY+8p/QJ/FWkP+Tx3rL6ysJzWrGo1iR+itrGg55bXPtcqE6R/j8FhSQnVBvxW7u+jF2xIJ9jxRHvF3RZPZo7aJxdjqj2VltIL/0GdHuVbr18s/8hZeA36yMmq9LWLl+qxe7iKcdYt+OfmRi4X83qRFKvSVj96g1EJTqlYCZQi8IEj3rqCp+0Xs0r/XqFmv6j2VnKmvZ0g0Bd2pO+bSz9Jd/wCJXg/w69ZUF7O6pNvZzWVBexj32cRY2zZvw72d/A1b/qKcKgTv9AhZlDLHhKSBUvt2tn3ZRVvSL9U6BqD0E32rC/Rv6sqS91kPJl1ryX94Uy1plJo7E/1qZ0Y6ow4i99aEJGWydB6xR9xpf40ub8VLjNvXMNqv3iVsEqzB01W7M/N4+T1u9j6bpW1VLgG7d8mQ+qhLAKYfNKLpXVgx+bI/4Yd/YxrDMjvTvHkKfuRz6wGOsM5x4uVhEj+vbvD2L+oOlQ+vj76dNW5l+8rSMdxG4egpKsXn7N2TFfBvRe3H5f3g60U5N51rwScBWnbKK9Q5CY+nKSrI/s+EYDlYjjb3MnpoRjWqfevddYXEGqnBcdYAXjGr+H/TNVn4K3l5VqZzQfp+sKlPaPz9S0kbS3qKDzP/NF1fnKqzbU1zzh/AVp+h1h+0FKdWn7XL1kp4evKQy2qAuO5aVEm1B/IvH6lj4jyh7Xw27sM+YO7/Y2B/sMNSVwQzNMrEE4+CW9vy96Q6rxG3bfmTGp6fH0TLvqj6g7WHqEpbDDX1cK9E+OHXlX+snGVDVBkzV9OLR/AXF9P5xR3XxfjN+Yt0u1y85XRx9PdUcB8xrD4l5P8kn/EqJf2bZMZEeXzlI1D0M+tLzjH9H3L+h4Ly7UVlyVLxXzlrRi9Xc+9f0YqVc40JVfV3PvV+Wa/qYY0bQRfIGKS0g0Jbm2BjqZC/AJCdR0l76tQi6pNPHzoE6gGZaGfvx3pXq3XvE4+sj0vj8aA8r2s1cK3Q5uUxRj5b8B8iaxaEHtv8bNXjAVqFNz2hS4sNJODX45AUpA+MqEi0vvLrWCp03V/Vj0E2c/n6lDmwSv/Hjbvj/tqmJ63LXp9sP2vV6rq2lJk5Hvzg2x8xaJEfyNeVfzfvFLNPVoKTW5yKKVMqGOvTgT9eVFZ3hjXQ/9VX1iuEm5xdzpqH7TmjfpxHzfvBeVwzx8+y2VKUk5SfVvZ19dL0alWIZWr9VvSmbtI0wuvBXgU/CJMfbzZ6V35xDJLqpNzDkY1a1DXKQ0C8HEqRv1BKkLuJA7Mu7e+7D+f8pXhyfKfP86vAOoFfVy0Wt2yZaUnBNqhDjGJGXnVlekfxRoRlBzILPDvf0nM/hzr3t45/WrG2v90M6L99u6pZ0FFSO4hEqG06UY0aG9Y3IQx7Rlhz1fHFVvW6B/8zVvANa8h+Y3VVP/AO04bQf5h5v2d5R1R1DuYp8AjVfpfNY2+sRD1AE4YI0n+9XHhxP5ynvAE0k1HQh9wfxTOqRr7tWVzAGWRHvx1qx6Brf5Y/kR+t3+MbY1BxxGLXC0sQ1jeMnVeN2h8tn7X//ZF1q+N+MK3l5VFfDhVSxLAKH9m2qjR0+0H+pfvvO5b2uP5hqr4ZXhPQvHs0r+lRf+I/XqJLN2dUF7D0cPEfIcN11h6j5wEtdwPl4jNx/VQX8zGbFnzOHqnq3TfT8A+1PoR/GOj6cJ+pG4n5dFKbVLhKvRSuLSgSI0q1uf3Vvfpvds19z+Cf85iNsexDvXrB7P01JzuQ/tLfNlxU7Vm9x5iHt8yI0xRx5gf/Z',
+        itinerary: [
+            { time: '09:00', activity: 'Salida desde el hotel' },
+            { time: '09:30', activity: 'Catedral de Puno' },
+            { time: '10:30', activity: 'Mirador Kuntur Wasi' },
+            { time: '11:30', activity: 'Regreso al hotel' }
+        ],
+        includes: ['Transporte', 'Guía profesional', 'Entrada a Catedral'],
+        photos: [
+            'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?auto=format&fit=crop&w=400&q=80',
+            'https://images.unsplash.com/photo-1464037866556-6812c9d1c72e?auto=format&fit=crop&w=400&q=80'
+        ]
+    },
+    'ruta-aymara': {
+        title: 'Ruta Aymara',
+        price: 'S/ 100',
+        duration: 'Día Completo',
+        description: 'Explora chullpas de Sillustani y comunidades aymaras auténticas.',
+        image: 'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?auto=format&fit=crop&w=800&q=80',
+        itinerary: [
+            { time: '07:00', activity: 'Salida hacia Sillustani' },
+            { time: '10:00', activity: 'Visita a chullpas' },
+            { time: '12:00', activity: 'Almuerzo en comunidad local' },
+            { time: '15:00', activity: 'Retorno a Puno' }
+        ],
+        includes: ['Transporte', 'Guía bilingüe', 'Almuerzo típico', 'Visitas a comunidades'],
+        photos: [
+            'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?auto=format&fit=crop&w=400&q=80',
+            'https://images.unsplash.com/photo-1464037866556-6812c9d1c72e?auto=format&fit=crop&w=400&q=80'
+        ]
+    },
+    'salar-uyuni': {
+        title: 'Salar de Uyuni 3D/2N',
+        price: 'S/ 170',
+        duration: '3 Días / 2 Noches',
+        description: 'Aventura única al espejo del cielo más grande del mundo.',
+        image: 'https://images.unsplash.com/photo-1439066615861-d1af74d74000?auto=format&fit=crop&w=800&q=80',
+        itinerary: [
+            { time: 'Día 1 - 07:00', activity: 'Salida hacia Salar de Uyuni' },
+            { time: 'Día 2 - 08:00', activity: 'Exploración del Salar' },
+            { time: 'Día 3 - 16:00', activity: 'Retorno a Puno' }
+        ],
+        includes: ['Transporte especializado', 'Guía experto', 'Alojamiento', 'Todas las comidas', 'Equipo de protección'],
+        photos: [
+            'https://images.unsplash.com/photo-1439066615861-d1af74d74000?auto=format&fit=crop&w=400&q=80',
+            'https://images.unsplash.com/photo-1464037866556-6812c9d1c72e?auto=format&fit=crop&w=400&q=80'
+        ]
+    },
+    'puno-completo': {
+        title: 'Tour Completo Puno: Uros + Taquile + Sillustani',
+        price: 'S/ 150',
+        duration: '2 Días Completos',
+        description: 'Tour completo que combina los mejores destinos alrededor del Lago Titicaca.',
+        image: 'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?auto=format&fit=crop&w=800&q=80',
+        itinerary: [
+            { time: 'Día 1 - 07:00', activity: 'Salida hacia Uros' },
+            { time: 'Día 1 - 10:00', activity: 'Navegación a Taquile' },
+            { time: 'Día 2 - 07:00', activity: 'Visita a Sillustani' },
+            { time: 'Día 2 - 15:00', activity: 'Retorno a Puno' }
+        ],
+        includes: ['Transporte', 'Guía profesional', 'Almuerzos', 'Entradas a sitios', 'Lancha veloz'],
+        photos: [
+            'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?auto=format&fit=crop&w=400&q=80',
+            'https://images.unsplash.com/photo-1464037866556-6812c9d1c72e?auto=format&fit=crop&w=400&q=80'
+        ]
+    },
+    'atardecer-uros': {
+        title: 'Tour Atardecer en los Uros',
+        price: 'S/ 50',
+        duration: 'Tarde - 3 Horas',
+        description: 'Disfruta de un mágico atardecer en las islas flotantes de los Uros.',
+        image: 'https://images.unsplash.com/photo-1589802829985-817e51171b92?auto=format&fit=crop&w=800&q=80',
+        itinerary: [
+            { time: '15:00', activity: 'Salida desde el puerto' },
+            { time: '15:30', activity: 'Llegada a Islas Uros' },
+            { time: '17:00', activity: 'Observar atardecer' },
+            { time: '18:00', activity: 'Retorno a Puno' }
+        ],
+        includes: ['Transporte', 'Lancha motor', 'Guía', 'Bebida de bienvenida'],
+        photos: [
+            'https://images.unsplash.com/photo-1589802829985-817e51171b92?auto=format&fit=crop&w=400&q=80',
+            'https://images.unsplash.com/photo-1464037866556-6812c9d1c72e?auto=format&fit=crop&w=400&q=80'
+        ]
+    }
+};
+
+// Datos de artículos del blog
+const blogData = {
+    'mejor-epoca': {
+        title: '¿Cuándo es la mejor época para visitar el Lago Titicaca?',
+        category: 'Planificación',
+        date: '10 Abr',
+        image: 'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?auto=format&fit=crop&w=800&q=80',
+        content: `El Lago Titicaca es uno de los destinos más fascinantes de Sudamérica, y elegir la época correcta para visitarlo es fundamental para disfrutar plenamente de la experiencia.
+
+<strong>Mejor Época: Mayo a Octubre (Estación Seca)</strong>
+Durante estos meses, el clima es más estable con menos precipitaciones y días soleados perfectos para explorar las islas y realizar actividades al aire libre.
+
+<strong>Temperaturas y Clima:</strong>
+- Meses de invierno (Mayo-Agosto): 0-15°C, días soleados y noches frías
+- Primavera (Septiembre-Octubre): 5-20°C, clima más templado
+- Verano (Noviembre-Abril): Mayor probabilidad de lluvias
+
+<strong>Recomendaciones:</strong>
+- Lleva abrigo para las noches frías
+- Protector solar de alta protección (por la altitud)
+- Botas cómodas para caminar
+- Cámara de fotos para capturar paisajes impresionantes
+
+¡No importa cuándo visites, el Lago Titicaca siempre te sorprenderá con su magia!`
+    },
+    'gastronomia': {
+        title: 'Los sabores del altiplano: Guía gastronómica de Puno',
+        category: 'Gastronomía',
+        date: '28 Mar',
+        image: 'https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=800&q=80',
+        content: `La gastronomía de Puno es un reflejo de su rica tradición cultural y el contacto con la naturaleza del altiplano.
+
+<strong>Platos Típicos que Debes Probar:</strong>
+
+<strong>1. Ceviche de Trucha:</strong>
+Preparado con trucha fresca del Lago Titicaca, limón, cebolla y ají. Un manjar que combina lo mejor del lago con las técnicas culinarias peruanas.
+
+<strong>2. Causa Limeña Altiplánica:</strong>
+Variante local con ingredientes del altiplano, papa amarilla y rellenos tradicionales.
+
+<strong>3. Chuno:</strong>
+Papa deshidratada ancestral que se prepara en sopas y guisos. Producto de técnicas indígenas milenarias.
+
+<strong>4. Trucha al Ajillo:</strong>
+Exquisita trucha fresca cocinada con ajo, cilantro y especias locales.
+
+<strong>5. Quinua y Cañihua:</strong>
+Granos andinos nutritivos que forman parte de muchos platos típicos.
+
+<strong>Bebidas Tradicionales:</strong>
+- API: Bebida caliente a base de maíz morado
+- CHICHA: Bebida fermentada de maíz tradicional
+- CACAO CON QUINUA: Bebida energética ancestral
+
+¡Cada plato cuenta la historia de los pueblos del altiplano!`
+    },
+    'fotografia': {
+        title: 'Cómo capturar las mejores fotos del Lago Titicaca',
+        category: 'Fotografía',
+        date: '15 Mar',
+        image: 'https://images.unsplash.com/photo-1454496522488-7a8e488e8606?auto=format&fit=crop&w=800&q=80',
+        content: `El Lago Titicaca ofrece escenarios únicos para la fotografía. Aquí te damos consejos profesionales para capturar las mejores imágenes.
+
+<strong>Mejores Horas para Fotografiar:</strong>
+- <strong>Amanecer:</strong> Entre las 6:00-7:30 AM - Luz dorada perfecta
+- <strong>Atardecer:</strong> Entre las 5:00-6:30 PM - Colores espectaculares
+- <strong>Hora Azul:</strong> 30-60 minutos después del atardecer
+
+<strong>Equipamiento Recomendado:</strong>
+- Cámara con modo manual
+- Lentes angulares (14-24mm)
+- Trípode para estabilidad
+- Filtros ND y polarizadores
+- Baterías extras (el frío consume más energía)
+
+<strong>Composición y Técnicas:</strong>
+- Usa la regla de los tercios para composiciones dinámicas
+- Incluye primeros planos interesantes (flores, rocas)
+- Aprovecha los reflejos en el agua
+- Captura las tradiciones locales y las personas
+- Busca perspectivas únicas desde las barcas
+
+<strong>Configuración Sugerida:</strong>
+- ISO: 100-400 (según luz disponible)
+- Apertura: f/5.6-f/8 para fotos de paisaje
+- Velocidad: 1/250 seg o superior
+
+¡Convierte tus vacaciones en una galería de arte!`
+    },
+    'chullpas': {
+        title: 'El misterio de las Chullpas de Sillustani',
+        category: 'Historia',
+        date: '05 Mar',
+        image: 'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?auto=format&fit=crop&w=800&q=80',
+        content: `Las Chullpas de Sillustani son monumentales torres funerarias que representan uno de los mayores misterios arqueológicos del Perú.
+
+<strong>¿Qué son las Chullpas?</strong>
+Son torres funerarias construidas por la cultura Colla entre los siglos XIII y XV. Servían como mausoleos para las familias de la élite indígena. La palabra quechua "Chullpa" significa "sepultura" o "tumba".
+
+<strong>Características Arquitectónicas:</strong>
+- Altura: Varían de 5 a 12 metros
+- Forma: Cilíndricas y cuadrangulares
+- Construcción: Piedras perfectamente encajadas sin argamasa
+- Entrada: Generalmente orientadas hacia el este
+
+<strong>Propósitos Funerarios:</strong>
+Las chullpas contenían restos de la nobleza junto con:
+- Cerámicas
+- Textiles
+- Objetos de cobre y oro
+- Alimentos para el viaje al más allá
+
+<strong>Importancia Cultural:</strong>
+Estas estructuras revelan la sofisticación de la cultura Colla y su compleja cosmovisión. El Inca posteriormente conquistó la región, pero respetó estas construcciones ancestrales.
+
+<strong>Visita Recomendada:</strong>
+Ubicadas a 30 km de Puno, Sillustani es un sitio imprescindible para entender la historia del altiplano.
+
+¡Camina entre la historia y conecta con los ancestros!`
+    },
+    'presupuesto': {
+        title: 'Viajar a Puno con presupuesto: Guía completa de costos',
+        category: 'Presupuesto',
+        date: '22 Feb',
+        image: 'https://images.unsplash.com/photo-1452587925148-ce544e77e70d?auto=format&fit=crop&w=800&q=80',
+        content: `Viajar a Puno no tiene que ser costoso. Aquí te presentamos una guía completa para disfrutar al máximo con un presupuesto controlado.
+
+<strong>Costos Diarios Estimados (Moneda Local - Soles):</strong>
+
+<strong>Presupuesto Bajo (Mochilero):</strong>
+- Alojamiento: 40-60 soles/noche
+- Comidas: 50-80 soles/día
+- Tours: 60-100 soles/persona
+- TOTAL: 150-240 soles/día
+
+<strong>Presupuesto Medio:</strong>
+- Alojamiento: 80-120 soles/noche
+- Comidas: 100-150 soles/día
+- Tours: 150-200 soles/persona
+- TOTAL: 330-470 soles/día
+
+<strong>Presupuesto Cómodo:</strong>
+- Alojamiento: 150-200+ soles/noche
+- Comidas: 150-250 soles/día
+- Tours Premium: 250+ soles/persona
+- TOTAL: 550+ soles/día
+
+<strong>Consejos para Ahorrar:</strong>
+✓ Viaja durante temporada baja (Noviembre-Marzo)
+✓ Come en mercados locales (Mercado Laykacota)
+✓ Agrupa tours con otros viajeros
+✓ Usa transporte público en lugar de taxis
+✓ Busca hostales con servicios incluidos
+✓ Camina por la ciudad (es segura y plana)
+
+<strong>Tours Esenciales y Costos:</strong>
+- Islas Uros: 40-60 soles
+- Uros + Taquile: 90-120 soles
+- Sillustani: 60-80 soles
+- City Tour: 30-40 soles
+
+¡Disfrutarás del viaje sin quebrar el banco!`
+    },
+    'festividades': {
+        title: 'Festividades de Puno: Calendario de celebraciones únicas',
+        category: 'Cultura',
+        date: '12 Feb',
+        image: 'https://images.unsplash.com/photo-1470225620780-dba8ba36b745?auto=format&fit=crop&w=800&q=80',
+        content: `Puno es la capital folclórica del Perú, y sus festividades son expresiones vibrantes de su riqueza cultural.
+
+<strong>Principales Festividades del Año:</strong>
+
+<strong>Fiesta de la Candelaria (Febrero):</strong>
+La festividad más importante de Puno. Combina tradiciones indígenas con costumbres coloniales.
+- Danzas: Diablada, Marinera, Danza del Fuego
+- Música: Bandas de sikuris (zampoñas)
+- Duración: 2 semanas
+- Asisten decenas de miles de visitantes
+
+<strong>Semana Santa (Marzo/Abril):</strong>
+Procesiones religiosas con elementos culturales locales.
+- Procesiones en Puno
+- Teatro popular
+- Comidas típicas
+
+<strong>Aniversario de Puno (Noviembre):</strong>
+Celebración del aniversario de la fundación de la ciudad.
+- Desfiles folclóricos
+- Competencias de danzas
+- Ferias artesanales
+
+<strong>Navidad Andina (Diciembre):</strong>
+Celebración que mezcla tradiciones cristianas con cosmovisión andina.
+- Danzas navideñas
+- Presépios vivientes
+- Música tradicional
+
+<strong>Otros Eventos Culturales:</strong>
+- Corpus Christi
+- Día de los Difuntos (Todas Almas)
+- Festival de Música Andina
+- Competencias Regionales de Danzas
+
+<strong>Recomendación:</strong>
+Si planeas visitar durante estas festividades, reserva con anticipación. Puno recibe turistas de todo el mundo para participar en estas celebraciones únicas.
+
+¡Vive la magia del folclore peruano en Puno!`
+    }
+};
+
+function openBlogModal(articleId) {
+    const article = blogData[articleId];
+    if (!article) {
+        alert('Artículo no encontrado');
+        return;
+    }
+
+    // Llenar datos del modal
+    document.getElementById('blogModalTitle').textContent = article.title;
+    document.getElementById('blogModalImage').src = article.image;
+    document.getElementById('blogModalCategory').textContent = article.category;
+    document.getElementById('blogModalDate').textContent = article.date;
+    document.getElementById('blogModalContent').innerHTML = article.content;
+
+    // Mostrar modal
+    $('#blogModal').modal('show');
+}
+
+function openTourModal(tourId) {
+    const tour = toursData[tourId];
+    if (!tour) {
+        alert('Error: Tour no encontrado');
+        return;
+    }
+
+    document.getElementById('modalTourTitle').textContent = tour.title;
+    document.getElementById('modalTourImage').src = tour.image;
+    document.getElementById('modalPrice').textContent = tour.price;
+    document.getElementById('modalDuration').textContent = tour.duration;
+    document.getElementById('modalDescription').textContent = tour.description;
+
+    const itineraryHtml = tour.itinerary.map(item => `
+        <div class="d-flex mb-3 pb-3 border-bottom">
+            <div class="time-badge">${item.time}</div>
+            <div class="ml-3"><p class="mb-0">${item.activity}</p></div>
+        </div>
+    `).join('');
+    document.getElementById('modalItinerary').innerHTML = itineraryHtml;
+
+    const includesHtml = tour.includes.map(item => `
+        <li class="mb-2"><i class="fa fa-check-circle text-success mr-2"></i>${item}</li>
+    `).join('');
+    document.getElementById('modalIncludes').innerHTML = includesHtml;
+
+    const photosHtml = tour.photos.map(photo => `
+        <div class="col-lg-4 col-md-6 col-sm-12 mb-3">
+            <img src="${photo}" alt="Foto" class="img-fluid rounded shadow-sm">
+        </div>
+    `).join('');
+    document.getElementById('modalPhotos').innerHTML = photosHtml;
+
+    // Actualizar precio en pestaña de cotización
+    const priceNumber = parseFloat(tour.price.replace('S/', '').trim());
+    document.getElementById('quotePriceDisplay').textContent = tour.price;
+    updateQuoteTotal(priceNumber);
+
+    // Guardar datos del tour en el formulario
+    document.getElementById('quotationForm').dataset.tourId = tourId;
+    document.getElementById('quotationForm').dataset.tourTitle = tour.title;
+    document.getElementById('quotationForm').dataset.tourPrice = priceNumber;
+
+    $('#tourModal').modal('show');
+}
+
+// Variables globales
+let currentTourPrice = 40;
+let iti = null; // Variable global para intl-tel-input
+
+// Función para abrir la pestaña de cotización
+function openQuotationTab() {
+    $('#quotationTab').tab('show');
+}
+
+// Función para actualizar el total
+function updateQuoteTotal(pricePerPerson = null) {
+    if (pricePerPerson) {
+        currentTourPrice = pricePerPerson;
+    }
+    const persons = parseInt(document.getElementById('quotePersons').value) || 2;
+    const total = currentTourPrice * persons;
+    document.getElementById('quoteTotalPrice').textContent = `S/ ${total}`;
+}
+
+// Listener para cambios en número de personas
+document.addEventListener('DOMContentLoaded', function() {
+    // Inicializar selector de países para WhatsApp
+    const phoneInput = document.getElementById('quotePhone');
+
+    if (phoneInput) {
+        iti = window.intlTelInput(phoneInput, {
+            initialCountry: "pe", // Perú por defecto
+            preferredCountries: ["pe", "us", "es", "ar", "cl", "mx"], // Países preferidos
+            separateDialCode: true, // Muestra el código separado
+            utilsScript: "https://cdn.jsdelivr.net/npm/intl-tel-input@19.5.6/build/js/utils.js" // Para validación
+        });
+    }
+
+    const personsInput = document.getElementById('quotePersons');
+    if (personsInput) {
+        personsInput.addEventListener('input', function() {
+            updateQuoteTotal();
+        });
+    }
+
+    // Establecer fecha mínima como hoy
+    const dateInput = document.getElementById('quoteDate');
+    if (dateInput) {
+        const today = new Date().toISOString().split('T')[0];
+        dateInput.min = today;
+    }
+
+    // Manejar envío del formulario
+    const quotationForm = document.getElementById('quotationForm');
+    if (quotationForm) {
+        quotationForm.addEventListener('submit', async function(e) {
+            e.preventDefault();
+
+            // Deshabilitar botón para evitar doble envío
+            const submitBtn = this.querySelector('button[type="submit"]');
+            const originalBtnText = submitBtn.innerHTML;
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = '<i class="fa fa-spinner fa-spin mr-2"></i> Enviando...';
+
+            // Obtener datos del formulario
+            const tourTitle = this.dataset.tourTitle || 'Tour';
+            const name = document.getElementById('quoteName').value;
+            const email = document.getElementById('quoteEmail').value;
+            // Obtener número completo con código de país
+            const phone = iti ? iti.getNumber() : document.getElementById('quotePhone').value;
+            const persons = document.getElementById('quotePersons').value;
+            const date = document.getElementById('quoteDate').value;
+            const time = document.getElementById('quoteTime').options[document.getElementById('quoteTime').selectedIndex].text;
+            const comments = document.getElementById('quoteComments').value;
+            const pricePerPerson = this.dataset.tourPrice || currentTourPrice;
+            const total = pricePerPerson * persons;
+
+            // Formatear fecha
+            const dateObj = new Date(date + 'T00:00:00');
+            const formattedDate = dateObj.toLocaleDateString('es-PE', {
+                weekday: 'long',
+                year: 'numeric',
+                month: 'long',
+                day: 'numeric'
+            });
+
+            // Datos para enviar al servidor
+            const quotationData = {
+                tourTitle: tourTitle,
+                name: name,
+                email: email,
+                phone: phone,
+                persons: persons,
+                date: formattedDate,
+                time: time,
+                comments: comments,
+                pricePerPerson: pricePerPerson,
+                total: total
+            };
+
+            try {
+                // Enviar cotización por email al servidor
+                const response = await fetch('{% url "core:send_quotation" %}', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify(quotationData)
+                });
+
+                const result = await response.json();
+
+                if (result.success) {
+                    // Email enviado exitosamente, ahora abrir WhatsApp
+
+                    // Crear mensaje para WhatsApp
+                    let message = `¡Hola! Solicito cotización para:\n\n`;
+                    message += `📍 *Tour:* ${tourTitle}\n`;
+                    message += `👤 *Nombre:* ${name}\n`;
+                    message += `📧 *Email:* ${email}\n`;
+                    message += `📱 *WhatsApp:* ${phone}\n`;
+                    message += `👥 *Personas:* ${persons}\n`;
+                    message += `📅 *Fecha:* ${formattedDate}\n`;
+                    message += `🕐 *Horario:* ${time}\n`;
+                    message += `💰 *Precio por persona:* S/ ${pricePerPerson}\n`;
+                    message += `💵 *Total estimado:* S/ ${total}\n`;
+
+                    if (comments) {
+                        message += `\n📝 *Comentarios:*\n${comments}`;
+                    }
+
+                    // Codificar mensaje para URL
+                    const encodedMessage = encodeURIComponent(message);
+
+                    // Número de WhatsApp de la agencia
+                    const whatsappNumber = '51963366849';
+
+                    // Abrir WhatsApp
+                    window.open(`https://wa.me/${whatsappNumber}?text=${encodedMessage}`, '_blank');
+
+                    // Mostrar mensaje de confirmación
+                    alert('✅ ¡Cotización enviada exitosamente!\n\nTe hemos enviado un email de confirmación y serás redirigido a WhatsApp.');
+
+                    // Cerrar modal y resetear formulario
+                    setTimeout(function() {
+                        $('#tourModal').modal('hide');
+                        quotationForm.reset();
+                    }, 2000);
+                } else {
+                    alert('⚠️ Hubo un problema al enviar el email, pero puedes continuar con WhatsApp.');
+                    console.error('Error:', result.message);
+                }
+            } catch (error) {
+                console.error('Error al enviar cotización:', error);
+                alert('⚠️ No se pudo enviar el email automáticamente, pero puedes contactarnos por WhatsApp.');
+            } finally {
+                // Rehabilitar botón
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = originalBtnText;
+            }
+        });
+    }
+});
+</script>
+{% endblock %}

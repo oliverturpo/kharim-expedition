@@ -1,0 +1,205 @@
+{% extends 'base.html' %}
+{% load static %}
+{% load i18n %}
+
+{% block title %}{% translate "Paquetes Turisticos" %} | KHARIM EXPEDITION - {% translate "Tours al Lago Titicaca" %}{% endblock %}
+
+{% block content %}
+
+
+
+    <!-- Filtros Start -->
+    <div class="container-fluid booking mt-5 pb-5">
+        <div class="container pb-5">
+            <div class="bg-light shadow" style="padding: 20px;">
+                <div class="row align-items-center" style="min-height: 60px;">
+                    <div class="col-12 col-lg-10 mb-3 mb-lg-0">
+                        <div class="row">
+                            <div class="col-sm-12 col-md-6 col-lg-3 mb-3 mb-lg-0">
+                                <select id="filterDestino" class="custom-select px-3 px-lg-4" style="height: 45px;">
+                                    <option value="">{% translate "Seleccionar Destino" %}</option>
+                                    <option value="Lago Titicaca">{% translate "Lago Titicaca" %}</option>
+                                    <option value="Islas Uros">{% translate "Islas Flotantes" %}</option>
+                                    <option value="Uros + Taquile">{% translate "Isla Taquile" %}</option>
+                                    <option value="Sillustani">{% translate "Sillustani" %}</option>
+                                </select>
+                            </div>
+                            <div class="col-sm-12 col-md-6 col-lg-3 mb-3 mb-lg-0">
+                                <select id="filterDuracion" class="custom-select px-3 px-lg-4" style="height: 45px;">
+                                    <option value="">{% translate "Duracion" %}</option>
+                                    <option value="1">{% translate "1 Dia" %}</option>
+                                    <option value="2">{% translate "2 Dias" %}</option>
+                                    <option value="3">{% translate "3 Dias" %}</option>
+                                    <option value="4">{% translate "4+ Dias" %}</option>
+                                </select>
+                            </div>
+                            <div class="col-sm-12 col-md-6 col-lg-3 mb-3 mb-lg-0">
+                                <select id="filterPresupuesto" class="custom-select px-3 px-lg-4" style="height: 45px;">
+                                    <option value="">{% translate "Presupuesto" %}</option>
+                                    <option value="Económico">{% translate "Economico" %}</option>
+                                    <option value="Estándar">{% translate "Estandar" %}</option>
+                                    <option value="Premium">{% translate "Premium" %}</option>
+                                    <option value="Lujo">{% translate "Lujo" %}</option>
+                                </select>
+                            </div>
+                            <div class="col-sm-12 col-md-6 col-lg-3">
+                                <input type="number" id="filterPersonas" class="form-control px-3 px-lg-4" placeholder="{% translate 'Cantidad de personas' %}" style="height: 45px;" min="1">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-12 col-lg-2 mt-3 mt-lg-0">
+                        <button id="btnLimpiar" class="btn btn-secondary btn-block" type="button" style="height: 45px;">{% translate "Limpiar" %}</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Filtros End -->
+
+    <!-- Mensaje sin resultados -->
+    <div id="noResults" class="container mt-5 mb-5 text-center" style="display: none;">
+        <h4 class="text-muted">{% translate "No se encontraron paquetes con los filtros seleccionados" %}</h4>
+        <p class="text-muted">{% translate "Intenta cambiar los criterios de busqueda" %}</p>
+    </div>
+
+    <!-- Paquetes Start -->
+    <div class="container-fluid py-5">
+        <div class="container pt-5 pb-3">
+            <div class="text-center mb-5">
+                <h6 class="text-primary text-uppercase" style="letter-spacing: 5px;">{% translate "Nuestros Paquetes" %}</h6>
+                <h1>{% translate "Paquetes Turisticos Especiales" %}</h1>
+                <p>{% translate "Descubre nuestras opciones de viajes al Lago Titicaca con todas las comodidades" %}</p>
+            </div>
+            <div id="packagesContainer" class="row">
+                <!-- Los paquetes se cargarán aquí con JavaScript -->
+            </div>
+        </div>
+    </div>
+    <!-- Paquetes End -->
+
+    <!-- Por qué elegir nosotros Start -->
+    <div class="container-fluid bg-light py-5">
+        <div class="container pt-5 pb-3">
+            <div class="text-center mb-5">
+                <h6 class="text-primary text-uppercase" style="letter-spacing: 5px;">{% translate "Ventajas" %}</h6>
+                <h1>{% translate "Por que elegir nuestros paquetes" %}</h1>
+            </div>
+            <div class="row">
+                <div class="col-lg-4 col-md-6 col-sm-12 mb-4">
+                    <div class="text-center">
+                        <i class="fas fa-shield-alt fa-3x text-primary mb-3"></i>
+                        <h5>{% translate "Seguridad Garantizada" %}</h5>
+                        <p>{% translate "Todos nuestros guias estan certificados y nuestras lanchas cumplen con los mas altos estandares de seguridad." %}</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 col-sm-12 mb-4">
+                    <div class="text-center">
+                        <i class="fas fa-money-bill-wave fa-3x text-primary mb-3"></i>
+                        <h5>{% translate "Mejores Precios" %}</h5>
+                        <p>{% translate "Ofrecemos los precios mas competitivos del mercado sin compromiso en la calidad del servicio." %}</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 col-sm-12 mb-4">
+                    <div class="text-center">
+                        <i class="fas fa-headset fa-3x text-primary mb-3"></i>
+                        <h5>{% translate "Soporte 24/7" %}</h5>
+                        <p>{% translate "Estamos disponibles las 24 horas para resolver cualquier duda o cambio en tu reserva." %}</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Por qué elegir nosotros End -->
+
+    <script>
+        // Datos de paquetes desde Django
+        const packages = {{ packages|safe }};
+
+        function renderPackages(packagesToRender) {
+            const container = document.getElementById('packagesContainer');
+            const noResults = document.getElementById('noResults');
+
+            if (packagesToRender.length === 0) {
+                container.innerHTML = '';
+                noResults.style.display = 'block';
+                return;
+            }
+
+            noResults.style.display = 'none';
+
+            container.innerHTML = packagesToRender.map(pkg => `
+                <div class="col-lg-4 col-md-6 col-sm-12 mb-4">
+                    <div class="package-item bg-white mb-2" style="border-radius: 10px; overflow: hidden; box-shadow: 0 4px 15px rgba(0,0,0,0.1); transition: transform 0.3s ease;">
+                        <img class="img-fluid" src="${pkg.imagen}" alt="${pkg.titulo}" style="height: 250px; object-fit: cover;">
+                        <div class="p-4">
+                            <div class="d-flex justify-content-between mb-3 flex-wrap">
+                                <small class="m-0"><i class="fa fa-map-marker-alt text-primary mr-2"></i>${pkg.destino}</small>
+                                <small class="m-0"><i class="fa fa-calendar-alt text-primary mr-2"></i>${pkg.duracion} ${pkg.duracion == '1' ? 'día' : 'días'}</small>
+                                <small class="m-0"><i class="fa fa-users text-primary mr-2"></i>${pkg.personas_min}-${pkg.personas_max} personas</small>
+                            </div>
+                            <h5 class="text-dark mb-3">${pkg.titulo}</h5>
+                            <p class="text-muted small">${pkg.descripcion}</p>
+                            <div class="border-top mt-4 pt-4">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <h6 class="m-0"><i class="fa fa-star text-primary mr-2"></i>${pkg.rating} <small>(${pkg.reviews})</small></h6>
+                                    <h5 class="m-0 text-primary">S/ ${pkg.precio}</h5>
+                                </div>
+                            </div>
+                            <button class="btn btn-primary btn-block mt-3">Ver Detalles</button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function filterPackages() {
+            const destino = document.getElementById('filterDestino').value;
+            const duracion = document.getElementById('filterDuracion').value;
+            const presupuesto = document.getElementById('filterPresupuesto').value;
+            const personas = parseInt(document.getElementById('filterPersonas').value) || 0;
+
+            let filtered = packages.filter(pkg => {
+                let match = true;
+
+                if (destino && !pkg.destino.includes(destino)) {
+                    match = false;
+                }
+
+                if (duracion && pkg.duracion != duracion) {
+                    match = false;
+                }
+
+                if (presupuesto && pkg.presupuesto !== presupuesto) {
+                    match = false;
+                }
+
+                if (personas > 0 && (personas < pkg.personas_min || personas > pkg.personas_max)) {
+                    match = false;
+                }
+
+                return match;
+            });
+
+            renderPackages(filtered);
+        }
+
+        // Event listeners para los filtros
+        document.getElementById('filterDestino').addEventListener('change', filterPackages);
+        document.getElementById('filterDuracion').addEventListener('change', filterPackages);
+        document.getElementById('filterPresupuesto').addEventListener('change', filterPackages);
+        document.getElementById('filterPersonas').addEventListener('change', filterPackages);
+
+        // Botón limpiar
+        document.getElementById('btnLimpiar').addEventListener('click', function() {
+            document.getElementById('filterDestino').value = '';
+            document.getElementById('filterDuracion').value = '';
+            document.getElementById('filterPresupuesto').value = '';
+            document.getElementById('filterPersonas').value = '';
+            renderPackages(packages);
+        });
+
+        // Cargar todos los paquetes al iniciar
+        renderPackages(packages);
+    </script>
+
+{% endblock %}

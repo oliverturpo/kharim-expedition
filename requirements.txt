@@ -1,0 +1,16 @@
+# Django Framework
+Django==5.2.7
+asgiref==3.10.0
+sqlparse==0.5.3
+
+# Traducciones
+polib==1.2.0
+translate-toolkit==3.17.4
+lxml==6.0.2
+
+# Timezone
+tzdata==2025.2
+
+# Produccion
+gunicorn==21.2.0
+python-dotenv==1.0.0

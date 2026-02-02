@@ -1,0 +1,889 @@
+{% extends 'base.html' %}
+{% load static %}
+{% load i18n %}
+
+{% block title %}Salidas Diarias - Tours en Puno | KHARIM EXPEDITION{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/intl-tel-input@19.5.6/build/css/intlTelInput.css">
+{% endblock %}
+
+{% block content %}
+    <!-- Salidas Diarias Start -->
+    <div id="salidas" class="container-fluid py-5">
+        <div class="container pt-5 pb-3">
+            <div class="text-center mb-3 pb-3">
+                <h6 class="text-primary text-uppercase" style="letter-spacing: 5px;">Tours Diarios</h6>
+                <h1>Salidas Todos Los Días</h1>
+                <p>Tours garantizados con salida diaria desde Puno</p>
+            </div>
+            <div class="row">
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <div class="tour-card">
+                        <img src="https://images.unsplash.com/photo-1589802829985-817e51171b92?auto=format&fit=crop&w=800&q=80" alt="Islas Flotantes Uros">
+                        <div class="tour-overlay">
+                            <h2>Islas Flotantes de los Uros</h2>
+                            <p><strong>Salida:</strong> 7:00 AM | <strong>Duración:</strong> 4 horas<br>
+                            Visita las famosas islas artificiales de totora y conoce la cultura ancestral de los Uros.</p>
+                            <div class="tour-price-tag">S/ 40</div>
+                            <button class="tour-btn" onclick="openTourModal('uros')">{% translate "Reservar Ahora" %}</button>
+                        </div>
+                        <div class="tour-title">
+                            <h2>Islas Uros</h2>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <div class="tour-card">
+                        <img src="https://images.unsplash.com/photo-1526392060635-9d6019884377?auto=format&fit=crop&w=800&q=80" alt="Isla Taquile">
+                        <div class="tour-overlay">
+                            <h2>Uros + Taquile - Día Completo</h2>
+                            <p><strong>Salida:</strong> 7:00 AM | <strong>Duración:</strong> 9 horas<br>
+                            Tour completo a las Islas Flotantes y Taquile con almuerzo incluido.</p>
+                            <div class="tour-price-tag">S/ 110</div>
+                            <button class="tour-btn" onclick="openTourModal('taquile')">{% translate "Reservar Ahora" %}</button>
+                        </div>
+                        <div class="tour-title">
+                            <h2>Uros + Taquile</h2>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <div class="tour-card">
+                        <img src="https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?auto=format&fit=crop&w=800&q=80" alt="Ruta Quechua">
+                        <div class="tour-overlay">
+                            <h2>Ruta Quechua</h2>
+                            <p><strong>Servicio:</strong> Compartido | <strong>Duración:</strong> Full Day<br>
+                            Descubre comunidades quechuas, textilería y gastronomía ancestral.</p>
+                            <div class="tour-price-tag">S/ 160</div>
+                            <button class="tour-btn" onclick="openTourModal('ruta-quechua')">{% translate "Reservar Ahora" %}</button>
+                        </div>
+                        <div class="tour-title">
+                            <h2>Ruta Quechua</h2>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <div class="tour-card">
+                        <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?auto=format&fit=crop&w=800&q=80" alt="Ruta Aymara">
+                        <div class="tour-overlay">
+                            <h2>Ruta Aymara</h2>
+                            <p><strong>Servicio:</strong> Compartido | <strong>Duración:</strong> Full Day<br>
+                            Explora chullpas de Sillustani y comunidades aymaras auténticas.</p>
+                            <div class="tour-price-tag">S/ 100</div>
+                            <button class="tour-btn" onclick="openTourModal('ruta-aymara')">{% translate "Reservar Ahora" %}</button>
+                        </div>
+                        <div class="tour-title">
+                            <h2>Ruta Aymara</h2>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <div class="tour-card">
+                        <img src="https://images.unsplash.com/photo-1439066615861-d1af74d74000?auto=format&fit=crop&w=800&q=80" alt="Salar de Uyuni">
+                        <div class="tour-overlay">
+                            <h2>Salar de Uyuni 3D/2N</h2>
+                            <p><strong>Servicio:</strong> Compartido | <strong>Duración:</strong> 3 días/2 noches<br>
+                            Aventura única al espejo del cielo más grande del mundo.</p>
+                            <div class="tour-price-tag">S/ 170</div>
+                            <button class="tour-btn" onclick="openTourModal('salar-uyuni')">{% translate "Reservar Ahora" %}</button>
+                        </div>
+                        <div class="tour-title">
+                            <h2>Salar de Uyuni</h2>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <div class="tour-card">
+                        <img src="https://images.unsplash.com/photo-1501594907352-04cda38ebc29?auto=format&fit=crop&w=800&q=80" alt="Amantani">
+                        <div class="tour-overlay">
+                            <h2>Uros + Taquile + Amantaní 2D/1N</h2>
+                            <p><strong>Salida:</strong> 7:00 AM | <strong>Duración:</strong> 2 días<br>
+                            Experiencia de turismo vivencial, hospedaje con familia local.</p>
+                            <div class="tour-price-tag">S/ 180</div>
+                            <button class="tour-btn" onclick="openTourModal('amantani')">{% translate "Reservar Ahora" %}</button>
+                        </div>
+                        <div class="tour-title">
+                            <h2>Amantaní 2D/1N</h2>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Salidas Diarias End -->
+
+    <!-- Modal Tour Details -->
+    <div class="modal fade" id="tourModal" tabindex="-1" role="dialog" aria-labelledby="tourModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg" role="document">
+            <div class="modal-content">
+                <div class="modal-header border-0 p-0 position-relative">
+                    <img id="modalTourImage" src="" alt="Tour" class="w-100" style="height: 250px; object-fit: cover;">
+                    <button type="button" class="close position-absolute" style="top: 15px; right: 20px; font-size: 2rem; color: white; text-shadow: 0 0 10px rgba(0,0,0,0.8); opacity: 1; z-index: 10;" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                    <div class="position-absolute w-100 p-4" style="bottom: 0; background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);">
+                        <h3 id="modalTourTitle" class="text-white mb-0"></h3>
+                    </div>
+                </div>
+                <div class="modal-body p-4">
+                    <!-- Información General -->
+                    <div class="row mb-4">
+                        <div class="col-md-4 mb-3">
+                            <div class="info-box p-3 bg-light rounded">
+                                <i class="fa fa-users text-primary mb-2" style="font-size: 24px;"></i>
+                                <p class="mb-1 small text-muted">{% trans "Tipo de Servicio" %}</p>
+                                <p class="mb-0 font-weight-bold">{% trans "Servicio Compartido" %}</p>
+                            </div>
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <div class="info-box p-3 bg-light rounded">
+                                <i class="fa fa-clock text-primary mb-2" style="font-size: 24px;"></i>
+                                <p class="mb-1 small text-muted">{% trans "Duracion" %}</p>
+                                <p id="modalDuration" class="mb-0 font-weight-bold"></p>
+                            </div>
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <div class="info-box p-3 bg-light rounded">
+                                <i class="fa fa-map-marker text-primary mb-2" style="font-size: 24px;"></i>
+                                <p class="mb-1 small text-muted">{% trans "Destino" %}</p>
+                                <p class="mb-0 font-weight-bold">{% trans "Puno - Titicaca" %}</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Descripción Breve -->
+                    <div class="mb-4">
+                        <h5 class="font-weight-bold mb-3">{% trans "Descripcion" %}</h5>
+                        <p id="modalDescription" class="text-muted"></p>
+                    </div>
+
+                    <!-- Tabs: Itinerario, Incluye, Fotos, Cotizar -->
+                    <ul class="nav nav-tabs mb-3" id="tourTabs" role="tablist">
+                        <li class="nav-item">
+                            <a class="nav-link active" id="itinerary-tab" data-toggle="tab" href="#itinerary" role="tab">
+                                <i class="fa fa-list-ul mr-2"></i>{% trans "Itinerario" %}
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" id="includes-tab" data-toggle="tab" href="#includes" role="tab">
+                                <i class="fa fa-check-circle mr-2"></i>{% trans "Incluye" %}
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" id="photos-tab" data-toggle="tab" href="#photos" role="tab">
+                                <i class="fa fa-camera mr-2"></i>{% trans "Fotos" %}
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" id="quotationTab" data-toggle="tab" href="#quotation" role="tab">
+                                <i class="fa fa-edit mr-2"></i>{% trans "Cotizar" %}
+                            </a>
+                        </li>
+                    </ul>
+
+                    <div class="tab-content" id="tourTabsContent">
+                        <!-- Itinerario -->
+                        <div class="tab-pane fade show active" id="itinerary" role="tabpanel">
+                            <div id="modalItinerary"></div>
+                        </div>
+
+                        <!-- Incluye -->
+                        <div class="tab-pane fade" id="includes" role="tabpanel">
+                            <ul id="modalIncludes" class="list-unstyled">
+                                <!-- Se llenará dinámicamente -->
+                            </ul>
+                        </div>
+
+                        <!-- Fotos -->
+                        <div class="tab-pane fade" id="photos" role="tabpanel">
+                            <div id="modalPhotos" class="row">
+                                <!-- Se llenará dinámicamente -->
+                            </div>
+                        </div>
+
+                        <!-- Cotización -->
+                        <div class="tab-pane fade" id="quotation" role="tabpanel">
+                            <form id="quotationForm">
+                                <div class="alert alert-info">
+                                    <i class="fa fa-info-circle mr-2"></i>
+                                    <strong>{% trans "Solicita tu cotizacion:" %}</strong> {% trans "Completa el formulario y te enviaremos una cotizacion personalizada por WhatsApp o email." %}
+                                </div>
+                                <div class="row">
+                                    <div class="col-md-6 mb-3">
+                                        <label class="font-weight-bold"><i class="fa fa-user mr-1"></i> {% trans "Nombre Completo" %} *</label>
+                                        <input type="text" class="form-control" id="quoteName" placeholder="{% trans 'Ingresa tu nombre' %}" required>
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <label class="font-weight-bold"><i class="fa fa-envelope mr-1"></i> Email *</label>
+                                        <input type="email" class="form-control" id="quoteEmail" placeholder="{% trans 'ejemplo@correo.com' %}" required>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-md-6 mb-3">
+                                        <label class="font-weight-bold"><i class="fab fa-whatsapp mr-1"></i> WhatsApp *</label>
+                                        <input type="tel" class="form-control" id="quotePhone" required>
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <label class="font-weight-bold"><i class="fa fa-users mr-1"></i> {% trans "Numero de Personas" %} *</label>
+                                        <input type="number" class="form-control" id="quotePersons" min="1" max="20" value="2" required>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-md-6 mb-3">
+                                        <label class="font-weight-bold"><i class="fa fa-calendar mr-1"></i> {% trans "Fecha Preferida" %} *</label>
+                                        <input type="date" class="form-control" id="quoteDate" required>
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <label class="font-weight-bold"><i class="fa fa-clock mr-1"></i> {% trans "Horario Preferido" %}</label>
+                                        <select class="form-control" id="quoteTime">
+                                            <option value="manana">{% trans "Manana (07:00 - 12:00)" %}</option>
+                                            <option value="tarde">{% trans "Tarde (12:00 - 17:00)" %}</option>
+                                            <option value="flexible">{% trans "Flexible" %}</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="font-weight-bold"><i class="fa fa-comment mr-1"></i> {% trans "Comentarios o Requerimientos Especiales" %}</label>
+                                    <textarea class="form-control" id="quoteComments" rows="3" placeholder="{% trans 'Ej: Necesitamos guia en ingles, tenemos ninos pequenos, etc.' %}"></textarea>
+                                </div>
+                                <div class="border-top pt-3 mt-3">
+                                    <div class="row align-items-center">
+                                        <div class="col-md-6 mb-3 mb-md-0">
+                                            <p class="mb-1 text-muted small">{% trans "Precio por persona" %}</p>
+                                            <h4 id="quotePriceDisplay" class="mb-0 text-success font-weight-bold">S/ 40</h4>
+                                            <p class="mb-0 text-muted small">{% trans "Total estimado:" %} <span id="quoteTotalPrice" class="font-weight-bold text-dark">S/ 80</span></p>
+                                        </div>
+                                        <div class="col-md-6 text-md-right">
+                                            <button type="submit" class="btn btn-success btn-lg btn-block">
+                                                <i class="fab fa-whatsapp mr-2"></i> {% trans "Solicitar Cotizacion" %}
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="mt-3">
+                                    <small class="text-muted">
+                                        <i class="fa fa-shield-alt mr-1"></i>
+                                        {% trans "Tus datos estan seguros. Te contactaremos en menos de 24 horas." %}
+                                    </small>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+
+                    <!-- Google Maps -->
+                    <div class="mt-4">
+                        <h5 class="font-weight-bold mb-3">{% trans "Ubicacion" %}</h5>
+                        <div id="map" style="height: 300px; width: 100%; border-radius: 10px;"></div>
+                    </div>
+
+                    <!-- Precio y Botón de Cotización -->
+                    <div class="mt-4 pt-3 border-top">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <div>
+                                <p class="mb-1 text-muted">{% trans "Precio por persona" %}</p>
+                                <h3 id="modalPrice" class="mb-0 text-success font-weight-bold"></h3>
+                            </div>
+                            <button type="button" class="btn btn-primary btn-lg px-5" onclick="openQuotationTab()">
+                                <i class="fa fa-edit mr-2"></i> {% trans "Cotizar Ahora" %}
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+{% endblock %}
+
+{% block extra_js %}
+<!-- Descomentar cuando tengas tu API Key de Google Maps -->
+<!-- <script src="https://maps.googleapis.com/maps/api/js?key=YOUR_API_KEY&callback=initMap" async defer></script> -->
+<script>
+// Detectar idioma actual
+const currentLanguage = '{{ LANGUAGE_CODE }}';
+
+// Traducciones para JavaScript
+const translations = {
+    es: {
+        mediodia: 'Medio Día',
+        diacompleto: 'Día Completo',
+        dias2noches1: '2 Días / 1 Noche',
+        dias3noches2: '3 Días / 2 Noches',
+        fullday: 'Full Day',
+        salida: 'Salida',
+        salidas: 'Salidas',
+        retorno: 'Retorno',
+        dia: 'Día',
+        transfer: 'Transfer hotel-puerto (hoteles céntricos)',
+        navegacion: 'Navegación en lancha motor hacia las Islas Uros',
+        visita: 'Visita a las islas flotantes de totora',
+        interaccion: 'Interacción con la comunidad Uros',
+        regreso: 'Regreso al puerto y traslado a hotel',
+        transporte: 'Transporte',
+        guia: 'Guía',
+        hospedaje: 'Hospedaje familiar',
+        comidas: 'Todas las comidas',
+        seguro: 'Seguro'
+    },
+    en: {
+        mediodia: 'Half Day',
+        diacompleto: 'Full Day',
+        dias2noches1: '2 Days / 1 Night',
+        dias3noches2: '3 Days / 2 Nights',
+        fullday: 'Full Day',
+        salida: 'Departure',
+        salidas: 'Departures',
+        retorno: 'Return',
+        dia: 'Day',
+        transfer: 'Hotel-port transfer (downtown hotels)',
+        navegacion: 'Motorboat navigation to the Uros Islands',
+        visita: 'Visit to the floating totora islands',
+        interaccion: 'Interaction with the Uros community',
+        regreso: 'Return to port and hotel transfer',
+        transporte: 'Transportation',
+        guia: 'Guide',
+        hospedaje: 'Family homestay',
+        comidas: 'All meals',
+        seguro: 'Insurance'
+    }
+};
+
+// Función para obtener traducción
+function t(key) {
+    return translations[currentLanguage][key] || translations['es'][key] || key;
+}
+
+// Datos de los tours
+const toursData = {
+    'uros': {
+        title: 'Islas Flotantes de los Uros',
+        price: 'S/ 40',
+        duration: 'Medio Día',
+        time: 'Salidas: 09:00 - 12:00 - 15:00',
+        description: 'Visita las famosas islas artificiales de totora construidas sobre el Lago Titicaca. Conoce de cerca la cultura ancestral de los Uros, su forma de vida única y sus tradiciones milenarias. Tour con salidas múltiples durante el día.',
+        image: 'https://images.unsplash.com/photo-1589802829985-817e51171b92?auto=format&fit=crop&w=800&q=80',
+        itinerary: [
+            { time: 'Salida', activity: 'Transfer hotel-puerto (hoteles céntricos)' },
+            { time: '30 min', activity: 'Navegación en lancha motor hacia las Islas Uros' },
+            { time: '1.5 horas', activity: 'Visita a las islas flotantes de totora' },
+            { time: '2 horas', activity: 'Interacción con la comunidad Uros' },
+            { time: 'Retorno', activity: 'Regreso al puerto y traslado a hotel' }
+        ],
+        includes: [
+            'Transfer Hotel-Puerto-Hotel (hoteles céntricos)',
+            'Transporte lacustre (lancha motor normal)',
+            'Ticket de ingreso a los Uros',
+            'Guía profesional (español-inglés)'
+        ],
+        noincluye: [
+            'Paseo de bote de totora en los Uros (S/15.00)',
+            'Recojo de hoteles fuera del centro (costo adicional)'
+        ],
+        photos: [
+            'https://images.unsplash.com/photo-1589802829985-817e51171b92?auto=format&fit=crop&w=400&q=80',
+            'https://images.unsplash.com/photo-1464037866556-6812c9d1c72e?auto=format&fit=crop&w=400&q=80',
+            'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?auto=format&fit=crop&w=400&q=80'
+        ]
+    },
+    'taquile': {
+        title: 'Uros + Taquile Full Day',
+        price: 'S/ 110',
+        duration: 'Día Completo',
+        time: 'Salida: 07:00 - Retorno: 16:00',
+        description: 'Tour completo que combina la visita a las Islas Flotantes de los Uros y la Isla de Taquile. Conoce dos culturas fascinantes del Lago Titicaca en un solo día. Navegación en lancha veloz con almuerzo incluido.',
+        image: 'https://images.unsplash.com/photo-1526392060635-9d6019884377?auto=format&fit=crop&w=800&q=80',
+        itinerary: [
+            { time: '07:00', activity: 'Transfer hotel-puerto (hoteles céntricos)' },
+            { time: '07:30', activity: 'Salida en lancha veloz hacia Islas Uros' },
+            { time: '08:30', activity: 'Visita a las Islas Flotantes de totora' },
+            { time: '10:00', activity: 'Navegación hacia la Isla de Taquile' },
+            { time: '12:00', activity: 'Almuerzo típico incluido' },
+            { time: '14:00', activity: 'Tour por Taquile - textilería tradicional' },
+            { time: '15:00', activity: 'Retorno en lancha veloz' },
+            { time: '16:00', activity: 'Llegada a puerto y traslado a hotel' }
+        ],
+        includes: [
+            'Transfer Hotel-Puerto-Hotel (hoteles céntricos)',
+            'Transporte lacustre (lancha veloz)',
+            'Guía profesional (español-inglés)',
+            'Almuerzo típico'
+        ],
+        photos: [
+            'https://images.unsplash.com/photo-1526392060635-9d6019884377?auto=format&fit=crop&w=400&q=80',
+            'https://images.unsplash.com/photo-1464037866556-6812c9d1c72e?auto=format&fit=crop&w=400&q=80',
+            'https://images.unsplash.com/photo-1589802829985-817e51171b92?auto=format&fit=crop&w=400&q=80'
+        ]
+    },
+    'amantani': {
+        title: 'Uros + Taquile + Amantaní 2D/1N',
+        price: 'S/ 180',
+        duration: '2 Días / 1 Noche',
+        time: '7:00 AM',
+        description: 'Experiencia de turismo vivencial única. Hospédate con una familia local en la Isla Amantaní y vive la cultura del lago de primera mano.',
+        image: 'https://images.unsplash.com/photo-1501594907352-04cda38ebc29?auto=format&fit=crop&w=800&q=80',
+        itinerary: [
+            { time: 'Día 1 - 7:00 AM', activity: 'Salida hacia Uros y Amantaní' },
+            { time: 'Día 1 - 12:00 PM', activity: 'Almuerzo con familia' },
+            { time: 'Día 1 - 6:00 PM', activity: 'Cena y noche con familia' },
+            { time: 'Día 2 - 9:00 AM', activity: 'Desayuno y visita a Taquile' },
+            { time: 'Día 2 - 3:00 PM', activity: 'Retorno a Puno' }
+        ],
+        includes: ['Transporte', 'Guía', 'Hospedaje familiar', 'Todas las comidas', 'Seguro'],
+        photos: [
+            'https://images.unsplash.com/photo-1501594907352-04cda38ebc29?auto=format&fit=crop&w=400&q=80',
+            'https://images.unsplash.com/photo-1464037866556-6812c9d1c72e?auto=format&fit=crop&w=400&q=80',
+            'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?auto=format&fit=crop&w=400&q=80'
+        ]
+    },
+    'ruta-quechua': {
+        title: 'Ruta Quechua',
+        price: 'S/ 160',
+        duration: 'Full Day',
+        time: '7:00 AM',
+        description: 'Descubre comunidades quechuas auténticas, textilería tradicional y gastronomía ancestral en un recorrido único.',
+        image: 'https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?auto=format&fit=crop&w=800&q=80',
+        itinerary: [
+            { time: '7:00 AM', activity: 'Recojo y salida hacia comunidades quechuas' },
+            { time: '9:00 AM', activity: 'Visita textiles tradicionales' },
+            { time: '12:00 PM', activity: 'Almuerzo típico' },
+            { time: '3:00 PM', activity: 'Demostración de gastronomía ancestral' },
+            { time: '5:00 PM', activity: 'Retorno a Puno' }
+        ],
+        includes: ['Transporte', 'Guía especializado', 'Almuerzo típico', 'Entradas', 'Seguro'],
+        photos: [
+            'https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?auto=format&fit=crop&w=400&q=80',
+            'https://images.unsplash.com/photo-1464037866556-6812c9d1c72e?auto=format&fit=crop&w=400&q=80',
+            'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?auto=format&fit=crop&w=400&q=80'
+        ]
+    },
+    'ruta-aymara': {
+        title: 'Ruta Aymara',
+        price: 'S/ 100',
+        duration: 'Full Day',
+        time: '7:00 AM',
+        description: 'Explora las impresionantes chullpas de Sillustani y comunidades aymaras auténticas en un tour cultural completo.',
+        image: 'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?auto=format&fit=crop&w=800&q=80',
+        itinerary: [
+            { time: '7:00 AM', activity: 'Salida hacia Sillustani' },
+            { time: '9:00 AM', activity: 'Tour por las chullpas' },
+            { time: '12:00 PM', activity: 'Almuerzo en comunidad aymara' },
+            { time: '2:00 PM', activity: 'Visita a comunidades locales' },
+            { time: '5:00 PM', activity: 'Retorno a Puno' }
+        ],
+        includes: ['Transporte', 'Guía', 'Almuerzo', 'Entradas a Sillustani', 'Seguro'],
+        photos: [
+            'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?auto=format&fit=crop&w=400&q=80',
+            'https://images.unsplash.com/photo-1587974928442-77dc3e0dba72?auto=format&fit=crop&w=400&q=80',
+            'https://images.unsplash.com/photo-1464037866556-6812c9d1c72e?auto=format&fit=crop&w=400&q=80'
+        ]
+    },
+    'salar-uyuni': {
+        title: 'Salar de Uyuni 3D/2N',
+        price: 'S/ 170',
+        duration: '3 Días / 2 Noches',
+        time: '6:00 AM',
+        description: 'Aventura única al espejo del cielo más grande del mundo. Explora el Salar de Uyuni, lagunas de colores y desiertos de Bolivia.',
+        image: 'https://images.unsplash.com/photo-1439066615861-d1af74d74000?auto=format&fit=crop&w=800&q=80',
+        itinerary: [
+            { time: 'Día 1', activity: 'Cruce frontera y Cementerio de Trenes' },
+            { time: 'Día 1 PM', activity: 'Salar de Uyuni y atardecer' },
+            { time: 'Día 2', activity: 'Lagunas de colores y flamencos' },
+            { time: 'Día 2 PM', activity: 'Árbol de Piedra y desierto' },
+            { time: 'Día 3', activity: 'Amanecer en geysers y retorno' }
+        ],
+        includes: ['Transporte 4x4', 'Guía', 'Hospedaje', 'Todas las comidas', 'Entradas', 'Seguro'],
+        photos: [
+            'https://images.unsplash.com/photo-1439066615861-d1af74d74000?auto=format&fit=crop&w=400&q=80',
+            'https://images.unsplash.com/photo-1472214103451-9374bd1c798e?auto=format&fit=crop&w=400&q=80',
+            'https://images.unsplash.com/photo-1464037866556-6812c9d1c72e?auto=format&fit=crop&w=400&q=80'
+        ]
+    }
+};
+
+let map;
+function initMap() {
+    // El mapa se inicializará cuando se abra el modal
+}
+
+// Función para abrir el modal con los datos del tour
+function openTourModal(tourId) {
+    console.log('Intentando abrir modal para:', tourId);
+
+    const tour = toursData[tourId];
+    if (!tour) {
+        alert('Error: Tour "' + tourId + '" no encontrado');
+        console.error('Tour no encontrado:', tourId);
+        return;
+    }
+
+    console.log('Datos del tour encontrados:', tour);
+
+    // Actualizar información básica
+    document.getElementById('modalTourTitle').textContent = tour.title;
+    document.getElementById('modalTourImage').src = tour.image;
+    document.getElementById('modalPrice').textContent = tour.price;
+    document.getElementById('modalDuration').textContent = tour.duration;
+    document.getElementById('modalDescription').textContent = tour.description;
+
+    // Actualizar itinerario
+    const itineraryHtml = tour.itinerary.map(item => `
+        <div class="d-flex mb-3 pb-3 border-bottom">
+            <div class="time-badge">${item.time}</div>
+            <div class="ml-3">
+                <p class="mb-0">${item.activity}</p>
+            </div>
+        </div>
+    `).join('');
+    document.getElementById('modalItinerary').innerHTML = itineraryHtml;
+
+    // Actualizar incluye
+    const includesHtml = tour.includes.map(item => `
+        <li class="mb-2">
+            <i class="fa fa-check-circle text-success mr-2"></i>${item}
+        </li>
+    `).join('');
+    document.getElementById('modalIncludes').innerHTML = includesHtml;
+
+    // Actualizar fotos
+    const photosHtml = tour.photos.map(photo => `
+        <div class="col-md-4 mb-3">
+            <img src="${photo}" alt="Foto del tour" class="img-fluid rounded shadow-sm">
+        </div>
+    `).join('');
+    document.getElementById('modalPhotos').innerHTML = photosHtml;
+
+    // Inicializar Google Maps
+    // Coordenadas por defecto: Puno, Perú
+    const defaultCoordinates = { lat: -15.8402, lng: -70.0219 };
+    const coordinates = tour.coordinates || defaultCoordinates;
+
+    if (typeof google !== 'undefined') {
+        map = new google.maps.Map(document.getElementById('map'), {
+            center: coordinates,
+            zoom: 13
+        });
+        new google.maps.Marker({
+            position: coordinates,
+            map: map,
+            title: tour.title
+        });
+    } else {
+        // Fallback si Google Maps no está cargado
+        document.getElementById('map').innerHTML = `
+            <div class="d-flex align-items-center justify-content-center h-100 bg-light">
+                <div class="text-center">
+                    <i class="fa fa-map-marker text-primary" style="font-size: 48px;"></i>
+                    <p class="mt-3 mb-0 font-weight-bold">Puno - Titicaca</p>
+                    <p class="text-muted small">Ubicación: Puno, Perú</p>
+                </div>
+            </div>
+        `;
+    }
+
+    // Guardar el tour actual globalmente para el botón de WhatsApp
+    window.currentTour = tour;
+    window.currentTourId = tourId;
+
+    // Actualizar precio en el formulario de cotización
+    const priceNumber = parseInt(tour.price.replace('S/ ', ''));
+    currentTourPrice = priceNumber;
+    const quotePriceDisplay = document.getElementById('quotePriceDisplay');
+    if (quotePriceDisplay) {
+        quotePriceDisplay.textContent = tour.price;
+        updateQuoteTotal(priceNumber);
+    }
+
+    // Abrir el modal - probar ambos métodos
+    console.log('Intentando abrir modal...');
+
+    try {
+        // Método 1: jQuery Bootstrap
+        if (typeof $ !== 'undefined' && $.fn.modal) {
+            $('#tourModal').modal('show');
+            console.log('Modal abierto con jQuery');
+        } else {
+            // Método 2: JavaScript puro
+            const modalElement = document.getElementById('tourModal');
+            if (modalElement) {
+                modalElement.style.display = 'block';
+                modalElement.classList.add('show');
+                document.body.classList.add('modal-open');
+
+                // Crear backdrop
+                const backdrop = document.createElement('div');
+                backdrop.className = 'modal-backdrop fade show';
+                backdrop.id = 'tour-modal-backdrop';
+                document.body.appendChild(backdrop);
+
+                console.log('Modal abierto con JS puro');
+            }
+        }
+    } catch (error) {
+        console.error('Error al abrir modal:', error);
+        alert('Error al abrir el modal. Ver consola para detalles.');
+    }
+}
+
+// Agregar evento al botón de WhatsApp
+document.addEventListener('DOMContentLoaded', function() {
+    const whatsappBtn = document.getElementById('whatsappBookBtn');
+    if (whatsappBtn) {
+        whatsappBtn.addEventListener('click', function() {
+            const tour = window.currentTour;
+            if (!tour) {
+                alert('Error: No tour selected');
+                return;
+            }
+
+            // Mensaje según idioma
+            const messages = {
+                es: `Hola, estoy interesado en el tour *${tour.title}*%0A%0A` +
+                    `*Precio:* ${tour.price}%0A` +
+                    `*Duración:* ${tour.duration}%0A%0A` +
+                    `¿Podrían darme más información?`,
+                en: `Hello, I am interested in the tour *${tour.title}*%0A%0A` +
+                    `*Price:* ${tour.price}%0A` +
+                    `*Duration:* ${tour.duration}%0A%0A` +
+                    `Could you give me more information?`
+            };
+
+            const message = messages[currentLanguage] || messages['es'];
+            const whatsappNumber = '51963366849';
+            const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${message}`;
+
+            window.open(whatsappUrl, '_blank');
+        });
+    }
+});
+
+// Variable global para el precio actual del tour
+let currentTourPrice = 40;
+let iti = null;
+
+// Función para abrir la pestaña de cotización
+function openQuotationTab() {
+    $('#quotationTab').tab('show');
+}
+
+// Función para actualizar el total
+function updateQuoteTotal(pricePerPerson = null) {
+    if (pricePerPerson) {
+        currentTourPrice = pricePerPerson;
+    }
+    const persons = parseInt(document.getElementById('quotePersons').value) || 2;
+    const total = currentTourPrice * persons;
+    document.getElementById('quoteTotalPrice').textContent = `S/ ${total}`;
+}
+
+console.log('JavaScript de tours cargado correctamente');
+</script>
+
+<!-- Script para selector de teléfono internacional -->
+<script src="https://cdn.jsdelivr.net/npm/intl-tel-input@19.5.6/build/js/intlTelInput.min.js"></script>
+
+<script>
+// Inicializar formulario de cotización cuando el DOM esté listo
+document.addEventListener('DOMContentLoaded', function() {
+    // Inicializar selector de países para WhatsApp
+    const phoneInput = document.getElementById('quotePhone');
+
+    if (phoneInput) {
+        iti = window.intlTelInput(phoneInput, {
+            initialCountry: "pe",
+            preferredCountries: ["pe", "us", "es", "ar", "cl", "mx"],
+            separateDialCode: true,
+            utilsScript: "https://cdn.jsdelivr.net/npm/intl-tel-input@19.5.6/build/js/utils.js"
+        });
+    }
+
+    const personsInput = document.getElementById('quotePersons');
+    if (personsInput) {
+        personsInput.addEventListener('input', function() {
+            updateQuoteTotal();
+        });
+    }
+
+    // Establecer fecha mínima como hoy
+    const dateInput = document.getElementById('quoteDate');
+    if (dateInput) {
+        const today = new Date().toISOString().split('T')[0];
+        dateInput.min = today;
+    }
+
+    // Manejar envío del formulario
+    const quotationForm = document.getElementById('quotationForm');
+    if (quotationForm) {
+        quotationForm.addEventListener('submit', async function(e) {
+            e.preventDefault();
+
+            const submitBtn = this.querySelector('button[type="submit"]');
+            const originalBtnText = submitBtn.innerHTML;
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = '<i class="fa fa-spinner fa-spin mr-2"></i> {% trans "Enviando..." %}';
+
+            const tourTitle = window.currentTour ? window.currentTour.title : 'Tour';
+            const name = document.getElementById('quoteName').value;
+            const email = document.getElementById('quoteEmail').value;
+            const phone = iti ? iti.getNumber() : document.getElementById('quotePhone').value;
+            const persons = document.getElementById('quotePersons').value;
+            const date = document.getElementById('quoteDate').value;
+            const time = document.getElementById('quoteTime').options[document.getElementById('quoteTime').selectedIndex].text;
+            const comments = document.getElementById('quoteComments').value;
+            const pricePerPerson = window.currentTour ? window.currentTour.price.replace('S/ ', '') : currentTourPrice;
+            const total = pricePerPerson * persons;
+
+            const dateObj = new Date(date + 'T00:00:00');
+            const formattedDate = dateObj.toLocaleDateString('es-PE', {
+                weekday: 'long',
+                year: 'numeric',
+                month: 'long',
+                day: 'numeric'
+            });
+
+            const quotationData = {
+                tourTitle: tourTitle,
+                name: name,
+                email: email,
+                phone: phone,
+                persons: persons,
+                date: formattedDate,
+                time: time,
+                comments: comments,
+                pricePerPerson: pricePerPerson,
+                total: total
+            };
+
+            try {
+                const response = await fetch('{% url "core:send_quotation" %}', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'X-CSRFToken': '{{ csrf_token }}'
+                    },
+                    body: JSON.stringify(quotationData)
+                });
+
+                const result = await response.json();
+
+                if (result.success) {
+                    let message = currentLanguage === 'en'
+                        ? `Hello! I request a quote for:\n\n`
+                        : `¡Hola! Solicito cotización para:\n\n`;
+                    message += `📍 *Tour:* ${tourTitle}\n`;
+                    message += `👤 *${currentLanguage === 'en' ? 'Name' : 'Nombre'}:* ${name}\n`;
+                    message += `📧 *Email:* ${email}\n`;
+                    message += `📱 *WhatsApp:* ${phone}\n`;
+                    message += `👥 *${currentLanguage === 'en' ? 'People' : 'Personas'}:* ${persons}\n`;
+                    message += `📅 *${currentLanguage === 'en' ? 'Date' : 'Fecha'}:* ${formattedDate}\n`;
+                    message += `🕐 *${currentLanguage === 'en' ? 'Time' : 'Horario'}:* ${time}\n`;
+                    message += `💰 *${currentLanguage === 'en' ? 'Price per person' : 'Precio por persona'}:* S/ ${pricePerPerson}\n`;
+                    message += `💵 *${currentLanguage === 'en' ? 'Estimated total' : 'Total estimado'}:* S/ ${total}\n`;
+
+                    if (comments) {
+                        message += `\n📝 *${currentLanguage === 'en' ? 'Comments' : 'Comentarios'}:*\n${comments}`;
+                    }
+
+                    const encodedMessage = encodeURIComponent(message);
+                    const whatsappNumber = '51963366849';
+
+                    window.open(`https://wa.me/${whatsappNumber}?text=${encodedMessage}`, '_blank');
+
+                    const successMsg = currentLanguage === 'en'
+                        ? '✅ Quote sent successfully!\n\nWe have sent you a confirmation email and you will be redirected to WhatsApp.'
+                        : '✅ ¡Cotización enviada exitosamente!\n\nTe hemos enviado un email de confirmación y serás redirigido a WhatsApp.';
+
+                    alert(successMsg);
+
+                    setTimeout(function() {
+                        $('#tourModal').modal('hide');
+                        quotationForm.reset();
+                    }, 2000);
+                } else {
+                    const errorMsg = currentLanguage === 'en'
+                        ? '⚠️ There was a problem sending the email, but you can continue with WhatsApp.'
+                        : '⚠️ Hubo un problema al enviar el email, pero puedes continuar con WhatsApp.';
+                    alert(errorMsg);
+                    console.error('Error:', result.message);
+                }
+            } catch (error) {
+                console.error('Error al enviar cotización:', error);
+                const errorMsg = currentLanguage === 'en'
+                    ? '⚠️ Could not send email automatically, but you can contact us via WhatsApp.'
+                    : '⚠️ No se pudo enviar el email automáticamente, pero puedes contactarnos por WhatsApp.';
+                alert(errorMsg);
+            } finally {
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = originalBtnText;
+            }
+        });
+    }
+});
+</script>
+
+<style>
+.time-badge {
+    background-color: #7AB730;
+    color: white;
+    padding: 8px 15px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 600;
+    min-width: 80px;
+    text-align: center;
+    flex-shrink: 0;
+}
+
+.info-box {
+    text-align: center;
+    transition: all 0.3s ease;
+}
+
+.info-box:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+.nav-tabs .nav-link {
+    color: #666;
+    font-weight: 500;
+}
+
+.nav-tabs .nav-link.active {
+    color: #7AB730;
+    border-bottom: 3px solid #7AB730;
+}
+
+.nav-tabs .nav-link:hover {
+    color: #7AB730;
+}
+
+#map {
+    border: 2px solid #e0e0e0;
+}
+
+/* Estilos adicionales para el modal */
+.modal.show {
+    display: block !important;
+    padding-right: 17px;
+}
+
+.modal-backdrop.show {
+    opacity: 0.5;
+}
+
+#tourModal .modal-dialog {
+    max-width: 900px;
+}
+
+#tourModal .modal-content {
+    border-radius: 15px;
+    overflow: hidden;
+}
+</style>
+{% endblock %}
